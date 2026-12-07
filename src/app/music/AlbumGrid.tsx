@@ -693,9 +693,10 @@ export default function AlbumGrid({ albums }: { albums: Album[] }) {
           opacity: 0;
           background: radial-gradient(
             circle at var(--album-glint-x, 50%) var(--album-glint-y, 50%),
-            rgba(255, 255, 255, 0.34),
-            rgba(255, 255, 255, 0.1) 38%,
-            rgba(255, 255, 255, 0) 65%
+            rgba(255, 255, 255, 0.2),
+            rgba(255, 255, 255, 0.12) 25%,
+            rgba(255, 255, 255, 0.05) 55%,
+            rgba(255, 255, 255, 0) 90%
           );
           transition: opacity 300ms ease;
         }

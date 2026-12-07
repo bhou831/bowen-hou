@@ -128,19 +128,32 @@
   transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Hovering one cover lets the others recede. */
+/* The caption of the hovered or focused cover gets an underline that draws in
+   from the left; the other covers stay untouched. */
+.photo-wall-title {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (hover: hover) {
-  .photo-wall:has(.photo-wall-card:hover)
-    .photo-wall-card:not(:hover)
-    .photo-wall-image {
-    opacity: 0.55;
+  .photo-wall-card:hover .photo-wall-title {
+    background-size: 100% 1px;
   }
 }
 
-.photo-wall:has(.photo-wall-card:focus-visible)
-  .photo-wall-card:not(:focus-visible)
-  .photo-wall-image {
-  opacity: 0.55;
+.photo-wall-card:focus-visible .photo-wall-title {
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-wall-title {
+    transition: none;
+  }
 }
 
 /* Touch has no hover, so give a brief press response instead. */

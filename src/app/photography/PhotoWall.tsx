@@ -151,7 +151,7 @@ export default function PhotoWall({
                   />
                 </span>
                 <span className="photo-wall-caption font-light text-gray-900">
-                  {collection.title}
+                  <span className="photo-wall-title">{collection.title}</span>
                 </span>
               </button>
             </li>
