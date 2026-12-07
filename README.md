@@ -51,7 +51,7 @@ Place the source folder on the Desktop, then run:
 just add-album --path <folder-name> --cover <filename.jpg> [--name <album-id>]
 ```
 
-The import script generates a smaller cover image, resizes and renames copies of the collection photos in a temporary staging directory, installs the completed collection into `public/images/collections/`, and adds an entry to `collections.json`. Fill in the new collection's title and description after the script finishes.
+The import script generates a smaller cover image, resizes and renames copies of the collection photos in a temporary staging directory, installs the completed collection into `public/images/collections/`, and adds an entry to `collections.json`, including the cover's `coverWidth` and `coverHeight` so the photography wall can lay out before images load. Fill in the new collection's title and description after the script finishes.
 
 The source folder and original photos remain unchanged. If any processing or metadata step fails, the script removes the staged output instead of installing a partial collection.
 
@@ -157,6 +157,8 @@ Add mountain, range, ridge, park, trail, pass, landform, and attraction entries 
   "mapUrl": "https://maps.app.goo.gl/example",
   "description": "An optional personal story.",
   "image": "/images/mountains/example.jpg",
+  "imageWidth": 1414,
+  "imageHeight": 944,
   "imageAlt": "A descriptive alternative for the photograph"
 }
 ```
@@ -172,11 +174,13 @@ Visited destinations also need either a `rating` from 0–10 (with at most one
 decimal place) or a non-empty `ratingNote` explaining why they are currently
 unrated. Ratings and rating notes are not allowed on unvisited destinations.
 Airport connection notes, park or reserve names, and descriptions are optional.
-Any entry can omit photography and use the contour placeholder; when an image
-is present, descriptive alternative text is required.
+Any entry can omit photography; its card then shows the coordinates in place of
+a photo. When an image is present, descriptive alternative text and the image's
+pixel `imageWidth` and `imageHeight` are required.
 
-Atlas photos use a 3:2 frame. Set an optional `imagePosition` (for example,
-`"50% 40%"`) on an entry to adjust its crop and keep the summit in view.
+Atlas photos keep their real proportions, capped in height so tall photos are
+cropped. Set an optional `imagePosition` (for example, `"50% 40%"`) on an entry
+to adjust that crop and keep the summit in view.
 
 Create an optimized atlas photo from an existing source without changing
 the original:
@@ -190,7 +194,10 @@ ratio, and writes a JPEG no larger than 1414px on its longest
 edge to `public/images/mountains/<entry-id>.jpg`. It will not upscale images or
 overwrite an existing atlas photograph unless `--replace` is supplied. A
 replacement is encoded to a temporary file before the existing photograph is
-atomically replaced. Run `npm run validate-content` after editing the atlas.
+atomically replaced. If the entry already exists in `entries.json`, the helper
+sets its `image`, `imageWidth`, and `imageHeight`; otherwise it prints those
+fields to paste into the new entry. It needs `ffmpeg`, `ffprobe`, and `node`.
+Run `npm run validate-content` after editing the atlas.
 
 ## Deployment
 

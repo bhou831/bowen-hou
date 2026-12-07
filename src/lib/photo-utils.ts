@@ -5,6 +5,8 @@ export interface Collection {
   title: string;
   description: string;
   coverImage: string;
+  coverWidth: number;
+  coverHeight: number;
   images: string[];
 }
 

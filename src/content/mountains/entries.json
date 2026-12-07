@@ -86,6 +86,8 @@
       "park": "Tre Cime Natural Park",
       "mapUrl": "https://maps.app.goo.gl/gQLm8nhbpWSGTFwq9",
       "image": "/images/mountains/tre-cime.jpg",
+      "imageWidth": 1414,
+      "imageHeight": 944,
       "imageAlt": "The three rocky towers of Tre Cime rising above the Dolomites"
     },
     {
@@ -102,6 +104,8 @@
       "park": "Tre Cime Natural Park",
       "mapUrl": "https://maps.app.goo.gl/aAzKqvnX8tbpavbx5",
       "image": "/images/mountains/cadini-group.jpg",
+      "imageWidth": 1086,
+      "imageHeight": 724,
       "imageAlt": "Jagged snow-dusted peaks of the Cadini Group in the Dolomites"
     },
     {
@@ -155,6 +159,8 @@
       "park": "Grand Teton National Park",
       "mapUrl": "https://maps.app.goo.gl/5uYf4rK2Q2HEPDJh9",
       "image": "/images/mountains/grand-teton.jpg",
+      "imageWidth": 1414,
+      "imageHeight": 944,
       "imageAlt": "Grand Teton rising sharply above the surrounding mountain range"
     },
     {
@@ -171,6 +177,8 @@
       "park": "Mount Rainier National Park",
       "mapUrl": "https://maps.app.goo.gl/mYpnZUeashMGMbBt9",
       "image": "/images/mountains/mount-rainier.jpg",
+      "imageWidth": 1414,
+      "imageHeight": 1060,
       "imageAlt": "Snow-covered Mount Rainier above the surrounding landscape"
     },
     {
@@ -200,6 +208,8 @@
       "gatewayAirport": { "name": "Seattle", "code": "SEA" },
       "mapUrl": "https://maps.app.goo.gl/FL5xtA73yUqkVmwD6",
       "image": "/images/mountains/mount-baker.jpg",
+      "imageWidth": 1060,
+      "imageHeight": 1414,
       "imagePosition": "50% 40%",
       "imageAlt": "Snow-covered Mount Baker beneath thick clouds, with rocky ridges and evergreen trees in the foreground"
     },
@@ -217,6 +227,8 @@
       "gatewayAirport": { "name": "Seattle", "code": "SEA" },
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=48.830376,-121.602146",
       "image": "/images/mountains/mount-shuksan.jpg",
+      "imageWidth": 1414,
+      "imageHeight": 1060,
       "imageAlt": "Mount Shuksan's snowy peaks beneath low clouds, above rocky slopes, evergreen forests, and an alpine lake"
     },
     {
@@ -232,6 +244,8 @@
       "gatewayAirport": { "name": "El Calafate", "code": "FTE" },
       "mapUrl": "https://maps.app.goo.gl/SBXctZoQdTGZipsY7",
       "image": "/images/mountains/fitz-roy.jpg",
+      "imageWidth": 1414,
+      "imageHeight": 944,
       "imageAlt": "The granite summit of Fitz Roy above the Patagonian landscape"
     },
     {
@@ -248,6 +262,8 @@
       "park": "Torres del Paine National Park",
       "mapUrl": "https://maps.app.goo.gl/fts1mP3utwnex4cy7",
       "image": "/images/mountains/torres-del-paine.jpg",
+      "imageWidth": 1414,
+      "imageHeight": 944,
       "imageAlt": "The granite towers of Torres del Paine silhouetted in Patagonia"
     },
     {
@@ -264,6 +280,8 @@
       "park": "Torres del Paine National Park",
       "mapUrl": "https://maps.app.goo.gl/eib6Mna1xKo9hn5E6",
       "image": "/images/mountains/los-cuernos-del-paine.jpg",
+      "imageWidth": 1086,
+      "imageHeight": 724,
       "imageAlt": "The distinctive horn-shaped peaks of Los Cuernos del Paine"
     },
     {
@@ -312,6 +330,8 @@
       "park": "Yading National Nature Reserve",
       "mapUrl": "https://maps.app.goo.gl/byLHkjUjQFjy2GRy8",
       "image": "/images/mountains/chenrezig.jpg",
+      "imageWidth": 1086,
+      "imageHeight": 724,
       "imageAlt": "Snow-covered Mount Chenrezig reflected in a clear turquoise lake beneath fast-moving clouds"
     },
     {
@@ -354,6 +374,8 @@
       "park": "Fuji-Hakone-Izu National Park",
       "mapUrl": "https://maps.app.goo.gl/pur59BP5kEsxfjio6",
       "image": "/images/mountains/mount-fuji.jpg",
+      "imageWidth": 1414,
+      "imageHeight": 1060,
       "imageAlt": "Mount Fuji framed by a street in Shizuoka"
     },
     {
@@ -414,6 +436,8 @@
       "gatewayAirport": { "name": "Keflavík", "code": "KEF" },
       "mapUrl": "https://maps.app.goo.gl/E6kM2NhmWsP73CEB9",
       "image": "/images/mountains/vestrahorn.jpg",
+      "imageWidth": 1414,
+      "imageHeight": 1060,
       "imageAlt": "Vestrahorn rising above the black sand at Stokksnes"
     },
     {
@@ -595,6 +619,8 @@
       "park": "Rocky Mountain National Park",
       "mapUrl": "https://maps.app.goo.gl/hrYwpd5fy49U8rCJ9",
       "image": "/images/mountains/hallett-peak.jpg",
+      "imageWidth": 1414,
+      "imageHeight": 944,
       "imageAlt": "Snowy Hallett Peak above a partially frozen mountain lake framed by pine trees"
     },
     {
@@ -611,6 +637,8 @@
       "park": "Sciliar-Catinaccio Nature Park",
       "mapUrl": "https://maps.app.goo.gl/1HMu1VSvpazuGHdbA",
       "image": "/images/mountains/rosengarten-group.jpg",
+      "imageWidth": 1414,
+      "imageHeight": 944,
       "imageAlt": "The snow-dusted Rosengarten massif rising above alpine meadows"
     },
     {
@@ -626,6 +654,8 @@
       "gatewayAirport": { "name": "Keflavík", "code": "KEF" },
       "mapUrl": "https://maps.app.goo.gl/E4mPxsemNMnN1B2R6",
       "image": "/images/mountains/kirkjufell.jpg",
+      "imageWidth": 1414,
+      "imageHeight": 1060,
       "imageAlt": "Kirkjufell rising beyond a waterfall beneath a cloudy Icelandic sky"
     },
     {
@@ -666,6 +696,8 @@
       "park": "Banff National Park",
       "mapUrl": "https://maps.app.goo.gl/QCj8Nb7QortNW53R7",
       "image": "/images/mountains/mount-rundle.jpg",
+      "imageWidth": 1414,
+      "imageHeight": 1060,
       "imageAlt": "Mount Rundle reflected in a calm lake at twilight between dark evergreen trees"
     },
     {
@@ -708,6 +740,8 @@
       "park": "Puez-Odle Nature Park",
       "mapUrl": "https://maps.app.goo.gl/fSanHxg9NvZrWgKw5",
       "image": "/images/mountains/odle-group.jpg",
+      "imageWidth": 1086,
+      "imageHeight": 724,
       "imageAlt": "Snow-dusted jagged peaks of the Odle Group above the green meadows and village of Val di Funes"
     },
     {
@@ -724,6 +758,8 @@
       "park": "Banff National Park",
       "mapUrl": "https://maps.app.goo.gl/uEwzXJ8PF3buGV927",
       "image": "/images/mountains/ten-peaks.jpg",
+      "imageWidth": 1086,
+      "imageHeight": 724,
       "imageAlt": "The rocky and glaciated Valley of the Ten Peaks rising above an evergreen forest"
     },
     {
@@ -740,6 +776,8 @@
       "park": "North Cascades National Park",
       "mapUrl": "https://maps.app.goo.gl/NKqxhH419UfkQiBx8",
       "image": "/images/mountains/black-peak.jpg",
+      "imageWidth": 1024,
+      "imageHeight": 768,
       "imageAlt": "Black Peak rising above a sunlit alpine basin and larch forest in the North Cascades"
     },
     {
@@ -756,6 +794,8 @@
       "park": "Olympic National Park",
       "mapUrl": "https://maps.app.goo.gl/TjHBwabFrUvqrh2X6",
       "image": "/images/mountains/mount-olympus.jpg",
+      "imageWidth": 1086,
+      "imageHeight": 724,
       "imageAlt": "Snow-covered Olympic Mountains stretching above cloud-filled valleys and frosted evergreen trees"
     }
   ]

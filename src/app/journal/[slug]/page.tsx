@@ -62,10 +62,10 @@ export default async function JournalPost({ params }: { params: ParamsType }) {
     <div className="w-full flex justify-center">
       <article className="w-full max-w-6xl">
         <header className="mx-auto w-full max-w-2xl lg:max-w-3xl">
-          <h1 className="text-3xl font-bold text-gray-900 text-left">
+          <h1 className="text-left text-3xl font-normal text-gray-950">
             {post.title}
           </h1>
-          <p className="text-sm text-gray-500 mt-2 mb-8">
+          <p className="mb-8 mt-2 text-sm font-light italic text-gray-500">
             {formatDate(post.date)} · {post.readingTime} min read
           </p>
         </header>

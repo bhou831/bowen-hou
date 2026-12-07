@@ -89,7 +89,7 @@ if [[ ! "$ALBUM_ID" =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]]; then
     exit 1
 fi
 
-for command in ffmpeg node; do
+for command in ffmpeg ffprobe node; do
     if ! command -v "$command" >/dev/null 2>&1; then
         echo "Error: $command is required."
         exit 1
@@ -160,6 +160,15 @@ ffmpeg -nostdin -loglevel error \
     -y \
     "$STAGE_DIR/cover.jpg"
 
+COVER_SIZE="$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "$STAGE_DIR/cover.jpg")"
+COVER_WIDTH="${COVER_SIZE%x*}"
+COVER_HEIGHT="${COVER_SIZE#*x}"
+if ! [[ "$COVER_WIDTH" =~ ^[0-9]+$ && "$COVER_HEIGHT" =~ ^[0-9]+$ ]]; then
+    echo "Error: Could not read the generated cover size (got \"$COVER_SIZE\")."
+    exit 1
+fi
+echo "    Cover is ${COVER_WIDTH}x${COVER_HEIGHT}."
+
 echo "[ 2/4 ] Compressing photos into a staging directory..."
 
 COVER_EXT="${COVER_FILE##*.}"
@@ -199,9 +208,9 @@ TOTAL_PHOTOS=$((counter - 1))
 echo "    Compressed $TOTAL_PHOTOS photo(s) total."
 echo "[ 3/4 ] Preparing collections.json..."
 
-node - "$ALBUM_ID" "$STAGE_DIR" "$COLLECTIONS_JSON" "$JSON_TEMP" <<'NODE'
+node - "$ALBUM_ID" "$STAGE_DIR" "$COLLECTIONS_JSON" "$JSON_TEMP" "$COVER_WIDTH" "$COVER_HEIGHT" <<'NODE'
 const fs = require('fs');
-const [albumId, stageDirectory, collectionsFile, outputFile] =
+const [albumId, stageDirectory, collectionsFile, outputFile, coverWidth, coverHeight] =
   process.argv.slice(2);
 
 const images = fs
@@ -228,6 +237,8 @@ const newEntry = {
   title: '',
   description: '',
   coverImage: `/images/collections/${albumId}/cover.jpg`,
+  coverWidth: Number(coverWidth),
+  coverHeight: Number(coverHeight),
   images,
 };
 

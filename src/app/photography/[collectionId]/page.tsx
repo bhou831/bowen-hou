@@ -100,11 +100,11 @@ export default async function PhotoCollectionPage({
       <div className="mb-8 max-w-3xl">
         <Link
           href="/photography/"
-          className="text-sm text-gray-500 hover:text-gray-800"
+          className="inline-flex min-h-11 items-center rounded-sm text-sm text-gray-500 transition-colors duration-200 hover:text-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2"
         >
           Photography
         </Link>
-        <h1 className="mt-3 text-3xl font-light text-gray-900">
+        <h1 className="mt-3 text-3xl font-normal text-gray-950">
           {collection.title}
         </h1>
         <p className="mt-4 whitespace-pre-line text-base text-gray-700">

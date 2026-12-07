@@ -41,12 +41,11 @@ export default function Home() {
 
   return (
     <div className="space-y-8">
+      {/* Slideshow container. The site header already shows the name, so the
+          page title is for assistive tech only (kept inside so space-y-8 does
+          not push the slideshow down). */}
       <div className="w-full max-w-[1000px] mx-auto">
-        <h1 className="text-2xl text-gray-900">Bowen Hou</h1>
-      </div>
-
-      {/* Slideshow container */}
-      <div className="w-full max-w-[1000px] mx-auto">
+        <h1 className="sr-only">Bowen Hou</h1>
         <div className="relative aspect-[4/3] bg-gray-200">
           <AnimatePresence mode="wait">
             {images.length > 0 && (

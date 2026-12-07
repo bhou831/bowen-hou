@@ -8,6 +8,19 @@
   }
   :root {
     --radius: 0.5rem;
+    /* Header height is fixed so full-bleed pages (Mountains) can fill the rest. */
+    --site-header-height: 6rem;
+  }
+  @media (min-width: 768px) {
+    :root {
+      --site-header-height: 5.5rem;
+    }
+  }
+  /* Short landscape phones put name and nav on one row to save height. */
+  @media (orientation: landscape) and (max-height: 500px) {
+    :root {
+      --site-header-height: 4rem;
+    }
   }
 }
 
@@ -46,6 +59,144 @@
 @media (min-width: 1024px) {
   .journal-prose > :not(table, p:has(> img:only-child)) {
     max-width: 48rem;
+  }
+}
+
+/*
+ * Photography wall (see PhotoWall.tsx). Column counts here must match
+ * COLUMN_COUNTS there. --wall-col is one column's width; the inline
+ * --wall-height-N is the tallest column for N columns.
+ */
+.photo-wall-frame {
+  container-type: inline-size;
+}
+
+.photo-wall {
+  --wall-cols: 2;
+  --wall-gap-x: 0.9rem;
+  --wall-gap-y: 1.75rem;
+  --wall-caption-gap: 0.5rem;
+  --wall-caption-line: 1.3rem;
+  --wall-caption-lines: 2;
+  --wall-caption: calc(
+    var(--wall-caption-gap) + var(--wall-caption-lines) *
+      var(--wall-caption-line)
+  );
+  --wall-col: calc(
+    (100cqw - (var(--wall-cols) - 1) * var(--wall-gap-x)) / var(--wall-cols)
+  );
+  display: flex;
+  height: var(--wall-height-2);
+  flex-flow: column wrap;
+  align-content: flex-start;
+  row-gap: var(--wall-gap-y);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo-wall-item {
+  width: var(--wall-col);
+  flex: none;
+  order: var(--order-2);
+}
+
+/* Each break starts a new column and doubles as the gutter. */
+.photo-wall-break {
+  display: none;
+  width: var(--wall-gap-x);
+  flex-basis: 100%;
+  order: var(--order-2);
+}
+
+.photo-wall-break[data-break='1'] {
+  display: block;
+}
+
+.photo-wall-caption {
+  display: -webkit-box;
+  height: calc(var(--wall-caption-lines) * var(--wall-caption-line));
+  margin-top: var(--wall-caption-gap);
+  overflow: hidden;
+  font-size: 0.9rem;
+  line-height: var(--wall-caption-line);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--wall-caption-lines);
+}
+
+.photo-wall-image {
+  transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hovering one cover lets the others recede. */
+@media (hover: hover) {
+  .photo-wall:has(.photo-wall-card:hover)
+    .photo-wall-card:not(:hover)
+    .photo-wall-image {
+    opacity: 0.55;
+  }
+}
+
+.photo-wall:has(.photo-wall-card:focus-visible)
+  .photo-wall-card:not(:focus-visible)
+  .photo-wall-image {
+  opacity: 0.55;
+}
+
+/* Touch has no hover, so give a brief press response instead. */
+@media (hover: none) {
+  .photo-wall-card:active .photo-wall-image {
+    opacity: 0.8;
+    transition-duration: 80ms;
+  }
+}
+
+@media (min-width: 768px) {
+  .photo-wall {
+    --wall-cols: 3;
+    --wall-gap-x: 1.5rem;
+    --wall-gap-y: 2.5rem;
+    --wall-caption-gap: 0.65rem;
+    --wall-caption-line: 1.5rem;
+    --wall-caption-lines: 1;
+    height: var(--wall-height-3);
+  }
+
+  .photo-wall-item,
+  .photo-wall-break {
+    order: var(--order-3);
+  }
+
+  .photo-wall-break[data-break='2'] {
+    display: block;
+  }
+
+  .photo-wall-caption {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .photo-wall {
+    --wall-cols: 4;
+    --wall-gap-x: 2rem;
+    --wall-gap-y: 3rem;
+    height: var(--wall-height-4);
+  }
+
+  .photo-wall-item,
+  .photo-wall-break {
+    order: var(--order-4);
+  }
+
+  .photo-wall-break[data-break='3'] {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-wall-image {
+    transition: none;
   }
 }
 
@@ -226,20 +377,7 @@
 }
 
 .mountain-leaderboard-popover {
-  transform-origin: top right;
-}
-
-@media (max-width: 639px) and (orientation: portrait) {
-  .mountain-leaderboard-control {
-    top: auto !important;
-    bottom: max(1rem, env(safe-area-inset-bottom));
-  }
-
-  .mountain-leaderboard-popover {
-    top: auto !important;
-    bottom: calc(100% + 0.65rem);
-    transform-origin: bottom right;
-  }
+  transform-origin: top left;
 }
 
 .mountain-modal[data-state='open'] {

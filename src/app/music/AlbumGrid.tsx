@@ -56,6 +56,16 @@ function AlbumCoverTilt({ children }: { children: React.ReactNode }) {
     const max = 30;
 
     card.classList.add('is-tilting');
+    // The glint sits opposite the pointer, like light reflecting off a tilted
+    // print.
+    card.style.setProperty(
+      '--album-glint-x',
+      `${((1 - px) * 100).toFixed(1)}%`,
+    );
+    card.style.setProperty(
+      '--album-glint-y',
+      `${((1 - py) * 100).toFixed(1)}%`,
+    );
     card.style.setProperty(
       '--album-tilt-ry',
       `${((px - 0.5) * max).toFixed(2)}deg`,
@@ -84,9 +94,10 @@ function AlbumCoverTilt({ children }: { children: React.ReactNode }) {
     >
       <div
         ref={cardRef}
-        className="album-tilt-card relative aspect-square overflow-hidden rounded-lg bg-white shadow-lg"
+        className="album-tilt-card relative aspect-square overflow-hidden rounded-[2px] bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.08)]"
       >
         {children}
+        <span aria-hidden="true" className="album-glint" />
       </div>
     </div>
   );
@@ -227,7 +238,7 @@ function VinylPreviewPlayer({
           <button
             type="button"
             onClick={handleTogglePlayback}
-            className="absolute left-1/2 top-1/2 z-20 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/70 bg-white/90 text-gray-950 shadow-lg backdrop-blur-sm transition hover:scale-105 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-4 active:scale-95"
+            className="absolute left-1/2 top-1/2 z-20 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/70 bg-white/90 text-gray-950 shadow-paper transition hover:scale-105 hover:bg-white motion-reduce:hover:scale-100 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-4 motion-reduce:active:scale-100 active:scale-95"
             aria-label={`${isPlaying ? 'Pause' : 'Play'} preview of ${album.preview.trackTitle} by ${album.artist}`}
           >
             {isPlaying ? (
@@ -267,7 +278,7 @@ function VinylPreviewPlayer({
                 {formatPreviewTime(progress)}
               </span>
               <div
-                className="h-1.5 flex-1 overflow-hidden rounded-full bg-gray-200"
+                className="h-px flex-1 overflow-hidden bg-black/[0.12]"
                 role="progressbar"
                 aria-label="Preview progress"
                 aria-valuemin={0}
@@ -275,7 +286,7 @@ function VinylPreviewPlayer({
                 aria-valuenow={Math.round(progress)}
               >
                 <div
-                  className="h-full rounded-full bg-gray-900 transition-[width] duration-100"
+                  className="h-full bg-gray-900 transition-[width] duration-100"
                   style={{ width: `${previewProgress}%` }}
                 />
               </div>
@@ -448,7 +459,7 @@ function AlbumDetails({ album }: { album: Album }) {
     >
       <div ref={headerRef} className="shrink-0">
         <DialogHeader className="px-8 md:pl-0">
-          <DialogTitle className="break-words text-2xl font-bold text-gray-900">
+          <DialogTitle className="break-words text-[1.75rem] font-normal leading-[1.15] tracking-normal text-gray-950">
             <span
               ref={titleRef}
               id={`album-title-${album.id}`}
@@ -458,7 +469,7 @@ function AlbumDetails({ album }: { album: Album }) {
               {album.title}
             </span>
           </DialogTitle>
-          <DialogDescription className="break-words text-lg text-gray-600">
+          <DialogDescription className="break-words text-lg font-light italic text-gray-600">
             <span
               ref={artistRef}
               id={`album-artist-${album.id}`}
@@ -499,7 +510,7 @@ function AlbumDetails({ album }: { album: Album }) {
       </div>
 
       <div className="album-modal-desktop min-h-0 flex-1 overflow-y-auto pr-2">
-        <div className="flex gap-6">
+        <div className="flex gap-8">
           <div className="w-[300px] flex-[0_0_300px]">
             <VinylPreviewPlayer album={album} />
           </div>
@@ -533,14 +544,14 @@ export default function AlbumGrid({ albums }: { albums: Album[] }) {
   };
 
   return (
-    <div className="w-full">
+    <div className="w-full px-2 sm:px-4 md:px-10 xl:px-20">
       <h1 className="sr-only">Music recommendations</h1>
       <div className="music-grid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-8 lg:gap-6 xl:gap-4">
         {albums.map((album) => (
           <button
             type="button"
             key={album.id}
-            className="group w-full cursor-pointer text-left transition-transform duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-4 focus-visible:ring-offset-gray-50"
+            className="music-card group w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-4 focus-visible:ring-offset-white"
             onClick={(event) => handleAlbumOpen(album, event.currentTarget)}
           >
             <AlbumCoverTilt>
@@ -552,7 +563,7 @@ export default function AlbumGrid({ albums }: { albums: Album[] }) {
               />
             </AlbumCoverTilt>
             <div className="mt-3">
-              <h3 className="truncate text-center text-sm font-normal text-gray-900 transition-[font-weight] duration-200 group-hover:font-medium group-focus-visible:font-medium md:text-base">
+              <h3 className="truncate text-center text-sm font-normal text-gray-900 underline decoration-transparent decoration-1 underline-offset-4 transition-colors duration-200 group-hover:decoration-black/30 group-focus-visible:decoration-black/30 md:text-base">
                 {album.title}
               </h3>
               <p className="truncate text-center text-xs text-gray-600 md:text-sm">
@@ -567,7 +578,7 @@ export default function AlbumGrid({ albums }: { albums: Album[] }) {
       <Dialog open={!!selectedAlbum} onOpenChange={handleAlbumOpenChange}>
         {selectedAlbum && (
           <DialogContent
-            className="album-modal flex max-h-[90dvh] max-w-2xl flex-col overflow-hidden bg-white p-0 md:p-6"
+            className="album-modal flex max-h-[90dvh] max-w-[44rem] flex-col overflow-hidden bg-white p-0 md:px-10 md:pb-9 md:pt-9"
             closeButtonClassName="z-10 bg-white"
             onCloseAutoFocus={(event) => {
               event.preventDefault();
@@ -606,7 +617,7 @@ export default function AlbumGrid({ albums }: { albums: Album[] }) {
             flex-direction: column;
             gap: 1rem;
             overflow: hidden;
-            padding: 1.5rem;
+            padding: 1.75rem 1.75rem 1.5rem;
           }
 
           .album-modal-title[data-expanded='false'],
@@ -673,6 +684,46 @@ export default function AlbumGrid({ albums }: { albums: Album[] }) {
 
         .album-tilt {
           perspective: 900px;
+        }
+
+        .album-glint {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          opacity: 0;
+          background: radial-gradient(
+            circle at var(--album-glint-x, 50%) var(--album-glint-y, 50%),
+            rgba(255, 255, 255, 0.34),
+            rgba(255, 255, 255, 0.1) 38%,
+            rgba(255, 255, 255, 0) 65%
+          );
+          transition: opacity 300ms ease;
+        }
+
+        .album-tilt-card.is-tilting .album-glint {
+          opacity: 1;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .album-glint {
+            display: none;
+          }
+        }
+
+        .music-card {
+          transition: opacity 200ms ease;
+        }
+
+        @media (hover: none) {
+          .music-card:active {
+            opacity: 0.8;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .music-card {
+            transition: none;
+          }
         }
 
         .album-tilt-card {

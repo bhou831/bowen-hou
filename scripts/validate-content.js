@@ -101,6 +101,14 @@ for (const collection of collections) {
   requireText(collection.title, `${label} title`);
   requireText(collection.description, `${label} description`);
   requireLocalAsset(collection.coverImage, `${label} cover image`);
+  for (const dimension of ['coverWidth', 'coverHeight']) {
+    if (
+      !Number.isInteger(collection[dimension]) ||
+      collection[dimension] <= 0
+    ) {
+      addFailure(`${label} ${dimension} must be a positive integer.`);
+    }
+  }
 
   if (!Array.isArray(collection.images) || collection.images.length === 0) {
     addFailure(`${label} must contain at least one image.`);
@@ -248,8 +256,22 @@ if (!Array.isArray(mountainEntries)) {
     if (entry.image) {
       requireLocalAsset(entry.image, `${label} image`);
       requireText(entry.imageAlt, `${label} image alt text`);
-    } else if (entry.imageAlt) {
-      addFailure(`${label} cannot include imageAlt without an image.`);
+      for (const dimension of ['imageWidth', 'imageHeight']) {
+        if (!Number.isInteger(entry[dimension]) || entry[dimension] <= 0) {
+          addFailure(`${label} ${dimension} must be a positive integer.`);
+        }
+      }
+    } else {
+      for (const field of [
+        'imageAlt',
+        'imageWidth',
+        'imageHeight',
+        'imagePosition',
+      ]) {
+        if (entry[field] !== undefined) {
+          addFailure(`${label} cannot include ${field} without an image.`);
+        }
+      }
     }
 
     requireHttpsUrl(entry.mapUrl, `${label} map URL`);

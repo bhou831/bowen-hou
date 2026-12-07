@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/dialog';
 import { Collection, getCollections } from '@/lib/photo-utils';
 import { triggerHaptic } from '@/lib/haptics';
+import PhotoWall from './PhotoWall';
 
 export default function Photography() {
   const [selectedCollection, setSelectedCollection] =
@@ -291,53 +292,15 @@ export default function Photography() {
   return (
     <div className="w-full">
       <h1 className="sr-only">Photography</h1>
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-8 xl:gap-6 p-1">
-        {collections.map((collection, index) => (
-          <button
-            type="button"
-            key={collection.id}
-            className="group mx-auto w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-4 focus-visible:ring-offset-gray-50"
-            onClick={(event) =>
-              handleCollectionClick(collection, event.currentTarget)
-            }
-          >
-            <div className="relative w-full aspect-[4/3] overflow-hidden rounded-sm bg-gray-100">
-              <div className="absolute inset-0">
-                <Image
-                  src={collection.coverImage}
-                  alt=""
-                  fill
-                  className="object-cover"
-                  quality={90}
-                  priority={index < 4}
-                />
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            </div>
-
-            <div className="mt-3 relative inline-block">
-              <h3 className="relative inline-block text-left text-base font-light tracking-wide text-gray-700">
-                <span>{collection.title}</span>
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 whitespace-nowrap font-light text-gray-900 [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-500 ease-out group-hover:[clip-path:inset(0_0_0_0)] group-focus-visible:[clip-path:inset(0_0_0_0)]"
-                  style={{ WebkitTextStroke: '0.25px currentColor' }}
-                >
-                  {collection.title}
-                </span>
-              </h3>
-              <div className="mt-1 h-px w-0 bg-gray-400 transition-[width] duration-500 ease-out group-hover:w-full group-focus-visible:w-full" />
-            </div>
-          </button>
-        ))}
-      </div>
+      <PhotoWall collections={collections} onSelect={handleCollectionClick} />
 
       {/* Lightbox */}
       <Dialog open={isLightboxOpen} onOpenChange={handleLightboxOpenChange}>
         {selectedCollection && (
           <DialogContent
-            className="max-w-none max-h-none w-screen h-[100dvh] gap-0 rounded-none sm:rounded-none xl:max-w-[95vw] xl:max-h-[95vh] xl:w-full xl:h-full xl:rounded-lg bg-black/75 border-none p-0 overflow-hidden"
-            closeButtonClassName="right-[calc(env(safe-area-inset-right)+0.75rem)] top-[calc(env(safe-area-inset-top)+0.75rem)] z-30 rounded-full bg-black/40 text-white opacity-100 ring-offset-black backdrop-blur-sm hover:bg-black/55 hover:text-white focus:ring-white data-[state=open]:bg-black/40 data-[state=open]:text-white"
+            overlayClassName="bg-black/80"
+            className="max-w-none max-h-none w-screen h-[100dvh] gap-0 rounded-none sm:rounded-none xl:max-w-[95vw] xl:max-h-[95vh] xl:w-full xl:h-full xl:rounded-[2px] bg-black/75 border-none p-0 overflow-hidden"
+            closeButtonClassName="right-[calc(env(safe-area-inset-right)+0.75rem)] top-[calc(env(safe-area-inset-top)+0.75rem)] z-30 rounded-full text-white/80 opacity-100 drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)] ring-offset-black hover:bg-white/10 hover:text-white focus-visible:ring-white"
             onCloseAutoFocus={(event) => {
               event.preventDefault();
               lightboxTriggerRef.current?.focus({ preventScroll: true });
@@ -363,7 +326,7 @@ export default function Photography() {
               >
                 <button
                   onClick={previousImage}
-                  className="absolute left-4 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm hover:text-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black xl:grid"
+                  className="absolute left-4 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full text-white/80 drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)] transition-colors duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black xl:grid"
                   aria-label="Previous image"
                 >
                   <ChevronLeft className="w-6 h-6" />
@@ -414,7 +377,7 @@ export default function Photography() {
                 </div>
 
                 <div
-                  className={`xl:hidden pointer-events-none absolute left-1/2 top-5 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/45 px-3 py-2 text-sm font-light text-white backdrop-blur-sm transition-opacity duration-300 motion-reduce:transition-none ${
+                  className={`xl:hidden pointer-events-none absolute left-1/2 top-5 z-20 flex -translate-x-1/2 items-center gap-2 px-3 py-2 text-sm font-light text-white/80 transition-opacity duration-300 motion-reduce:transition-none ${
                     isRotateHintVisible ? 'opacity-100' : 'opacity-0'
                   }`}
                   aria-hidden={!isRotateHintVisible}
@@ -429,7 +392,7 @@ export default function Photography() {
                     triggerHaptic();
                     setIsDescriptionOpen((open) => !open);
                   }}
-                  className="xl:hidden absolute bottom-[calc(env(safe-area-inset-bottom)+2.25rem)] left-1/2 z-10 flex min-h-11 max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-2 rounded-full bg-black/45 px-4 py-2 text-white backdrop-blur-sm hover:bg-black/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                  className="xl:hidden absolute bottom-[calc(env(safe-area-inset-bottom)+2.25rem)] left-1/2 z-10 flex min-h-11 max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-2 rounded-sm px-4 py-2 text-white/80 drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)] transition-colors duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                   aria-label={
                     isDescriptionOpen
                       ? 'Hide image description'
@@ -460,7 +423,7 @@ export default function Photography() {
 
                 <button
                   onClick={nextImage}
-                  className="absolute right-4 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm hover:text-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black xl:grid"
+                  className="absolute right-4 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full text-white/80 drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)] transition-colors duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black xl:grid"
                   aria-label="Next image"
                 >
                   <ChevronRight className="w-6 h-6" />
@@ -470,7 +433,7 @@ export default function Photography() {
               {/* Desktop Description Panel */}
               <div className="hidden xl:flex xl:w-80 bg-black/75 p-8 flex-col justify-center xl:max-h-full overflow-y-auto">
                 <div className="text-white">
-                  <h3 className="text-xl font-medium mb-3">
+                  <h3 className="mb-3 text-xl font-normal">
                     {selectedCollection.title}
                   </h3>
 
@@ -505,7 +468,7 @@ export default function Photography() {
               {/* Mobile/Tablet Description Sheet */}
               <div
                 id="photo-description-sheet"
-                className={`xl:hidden absolute inset-x-0 bottom-0 z-20 max-h-[55vh] overflow-y-auto bg-black/85 p-5 pb-[calc(env(safe-area-inset-bottom)+1.25rem)] text-white backdrop-blur-sm transition-transform duration-300 ease-out motion-reduce:transition-none ${
+                className={`xl:hidden absolute inset-x-0 bottom-0 z-20 max-h-[55vh] overflow-y-auto bg-black/90 p-5 pb-[calc(env(safe-area-inset-bottom)+1.25rem)] text-white transition-transform duration-300 ease-out motion-reduce:transition-none ${
                   isDescriptionOpen
                     ? 'translate-y-0'
                     : 'pointer-events-none translate-y-full'
@@ -518,7 +481,7 @@ export default function Photography() {
                 <button
                   type="button"
                   ref={descriptionSheetToggleRef}
-                  className="mx-auto mb-4 flex h-8 w-20 touch-none items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="mx-auto mb-4 flex h-11 w-20 touch-none items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   onClick={() => {
                     triggerHaptic();
                     setIsDescriptionOpen(false);
@@ -530,7 +493,7 @@ export default function Photography() {
                   <div className="mx-auto h-1 w-10 rounded-full bg-white/30" />
                 </button>
 
-                <h3 className="mb-4 text-xl font-medium">
+                <h3 className="mb-4 text-xl font-normal">
                   {selectedCollection.title}
                 </h3>
 

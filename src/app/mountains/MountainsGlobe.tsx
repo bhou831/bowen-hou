@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import type { Globe } from 'cobe';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Trophy, X } from 'lucide-react';
+import { ArrowUpRight, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   Dialog,
@@ -43,6 +43,8 @@ export type MountainEntry = {
   description?: string;
   image?: string;
   imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   imagePosition?: string;
 };
 
@@ -82,7 +84,9 @@ const INITIAL_PHI = 0.25;
 const INITIAL_THETA = 0.16;
 const AUTO_ROTATE_SPEED = 0.00135;
 const BASE_GLOBE_SCALE = 0.98;
-const MAX_GLOBE_ZOOM = 3;
+// COBE's land mask is a 256x128 texture sampled without filtering, so
+// coastlines turn visibly blocky beyond about 2x.
+const MAX_GLOBE_ZOOM = 2;
 const EARTH_RADIUS_KM = 6371;
 const GLOBAL_CLUSTER_RADIUS_KM = 400;
 const MODAL_CLOSE_DURATION = 150;
@@ -196,9 +200,8 @@ function groupNearbyEntries(
   const visible = [...points.filter((point) => point.visible)].sort((a, b) =>
     a.entry.id.localeCompare(b.entry.id),
   );
-  if (zoom >= MAX_GLOBE_ZOOM - 0.1) {
-    return visible.map((point) => ({ id: point.entry.id, entries: [point] }));
-  }
+  // Grouping stays on at maximum zoom: mountains still close enough to overlap
+  // there share one marker whose list lets you pick each peak.
   const thresholdKm = GLOBAL_CLUSTER_RADIUS_KM / Math.max(1, zoom);
   const spherePoints = new Map(
     visible.map((point) => [point.entry.id, toSphere(point.entry.location)]),
@@ -255,18 +258,50 @@ function groupNearbyEntries(
   return clusters;
 }
 
+function formatCoordinates(
+  [latitude, longitude]: MountainEntry['location'],
+  digits: number,
+) {
+  const latitudeLabel = `${Math.abs(latitude).toFixed(digits)}° ${latitude >= 0 ? 'N' : 'S'}`;
+  const longitudeLabel = `${Math.abs(longitude).toFixed(digits)}° ${longitude >= 0 ? 'E' : 'W'}`;
+  return `${latitudeLabel}, ${longitudeLabel}`;
+}
+
 function EntryHeroPhoto({ entry }: { entry: MountainEntry }) {
+  // Real proportions, capped so a portrait photo never pushes the placard
+  // off screen; anything taller is cropped around imagePosition.
   return (
-    <div className="relative aspect-[3/2] w-full">
+    <div
+      className="relative max-h-[min(55dvh,30rem)] w-full bg-gray-100"
+      style={{
+        aspectRatio: `${entry.imageWidth ?? 3} / ${entry.imageHeight ?? 2}`,
+      }}
+    >
       <Image
         src={entry.image as string}
         alt={entry.imageAlt || ''}
         fill
         priority
-        sizes="(max-width: 767px) 90vw, 640px"
+        sizes="(max-width: 767px) 90vw, 416px"
         className="object-cover"
         style={{ objectPosition: entry.imagePosition ?? '50% 50%' }}
       />
+    </div>
+  );
+}
+
+function EntryCoordinatePlate({ entry }: { entry: MountainEntry }) {
+  // Stands in for a missing photograph: the coordinates, set large and pale.
+  return (
+    <div className="flex aspect-[5/2] w-full flex-col items-center justify-center gap-1 bg-[#f7f7f5] px-6">
+      <p className="whitespace-nowrap text-[1.3rem] font-light tabular-nums tracking-[0.03em] text-[#8a8a84] sm:text-[1.5rem]">
+        {formatCoordinates(entry.location, 2).replace(',', '')}
+      </p>
+      <p className="text-[0.8rem] font-light italic text-gray-500">
+        {entry.status === 'visited'
+          ? 'Not yet photographed'
+          : 'Not yet visited'}
+      </p>
     </div>
   );
 }
@@ -283,7 +318,7 @@ function FallbackDestinationButton({
       type="button"
       data-mountain-control
       onClick={(event) => onOpen(entry, event.currentTarget)}
-      className="inline-flex min-h-11 items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-2 text-left text-xs text-gray-800 transition hover:border-gray-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
+      className="inline-flex min-h-11 items-center gap-2 rounded-sm text-left text-sm text-gray-900 underline decoration-gray-300 decoration-1 underline-offset-4 transition-colors hover:decoration-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2"
     >
       <span aria-hidden="true" className="text-lg leading-none">
         {MARKER_EMOJI[entry.markerStyle]}
@@ -827,7 +862,7 @@ export default function MountainsGlobe({
   };
 
   return (
-    <section className="mountains-page relative -mx-4 -my-8 h-[calc(100dvh-4rem)] overflow-hidden md:-mx-8">
+    <section className="mountains-page relative -mx-4 -my-8 h-[calc(100dvh-var(--site-header-height))] overflow-hidden md:-mx-8">
       <h1 className="sr-only">Mountains</h1>
       <p className="sr-only">
         Born in Yunnan, one of the most mountainous regions in the world, I have
@@ -836,11 +871,11 @@ export default function MountainsGlobe({
         every beautiful mountain I can reach.
       </p>
 
-      <div className="mountain-story-column pointer-events-none absolute left-4 right-4 top-4 z-30 md:bottom-8 md:left-8 md:right-auto md:top-8 md:flex md:w-[min(22vw,320px)] md:flex-col md:justify-between">
+      <div className="mountain-story-column pointer-events-none absolute left-4 right-4 top-4 z-30 md:bottom-8 md:left-8 md:right-auto md:top-8 md:flex md:w-[clamp(11.5rem,22vw,320px)] md:flex-col md:justify-between">
         <div className="w-full max-w-60 md:max-w-none">
-          <div className="flex items-baseline justify-between gap-4 text-[10px] font-medium uppercase tracking-[0.18em] text-gray-500 md:text-[11px]">
-            <span>Mountains visited</span>
-            <span className="shrink-0 tabular-nums tracking-[0.08em] text-gray-700">
+          <div className="flex items-baseline justify-between gap-3 text-[0.9rem] text-gray-600">
+            <span className="whitespace-nowrap">Mountains visited</span>
+            <span className="shrink-0 tabular-nums text-gray-900">
               {visitedCount} / {entries.length}
             </span>
           </div>
@@ -850,15 +885,15 @@ export default function MountainsGlobe({
             aria-valuemin={0}
             aria-valuemax={entries.length}
             aria-valuenow={visitedCount}
-            className="mt-2 h-1.5 overflow-hidden rounded-full bg-gray-200/90"
+            className="mt-2 h-px overflow-hidden bg-black/[0.12]"
           >
             <div
-              className="h-full rounded-full bg-gray-900 transition-[width] duration-500 ease-out motion-reduce:transition-none"
+              className="h-full bg-gray-900 transition-[width] duration-500 ease-out motion-reduce:transition-none"
               style={{ width: `${visitedPercentage}%` }}
             />
           </div>
         </div>
-        <p className="mountain-story-copy mt-3 max-w-[34rem] text-base leading-relaxed text-gray-600 md:mt-0 md:leading-7">
+        <p className="mountain-story-copy mt-14 max-w-[34rem] text-base leading-relaxed text-gray-600 md:mt-0 md:leading-7">
           Born in Yunnan, one of the most mountainous regions in the world, I
           have always found a deep sense of serenity and belonging in the
           mountains. This is a map of the peaks I have visited and my dream of
@@ -868,22 +903,40 @@ export default function MountainsGlobe({
 
       <div
         data-mountain-selection
-        className="mountain-leaderboard-control absolute right-4 top-4 z-50 md:right-8 md:top-8"
+        className="mountain-leaderboard-control absolute left-4 top-[3rem] z-50 md:left-8 md:top-[3.8rem]"
       >
-        <motion.button
+        <button
           ref={leaderboardTriggerRef}
           type="button"
           data-mountain-control
           onClick={toggleLeaderboard}
-          whileHover={prefersReducedMotion ? undefined : { scale: 1.05 }}
-          whileTap={prefersReducedMotion ? undefined : { scale: 0.95 }}
-          transition={markerTransition}
-          className="grid h-11 w-11 place-items-center rounded-full border border-gray-200/90 bg-white/90 text-gray-700 shadow-[0_8px_24px_rgba(15,23,42,0.12)] backdrop-blur-xl transition-colors hover:border-gray-300 hover:bg-white hover:text-gray-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-offset-2"
-          aria-label="Open personal mountain leaderboard"
+          className={`group/ratings inline-flex min-h-11 items-center rounded-sm text-[0.95rem] text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2`}
+          aria-label={
+            selection.kind === 'leaderboard'
+              ? 'Close personal mountain ratings'
+              : 'Open personal mountain ratings'
+          }
           aria-expanded={selection.kind === 'leaderboard'}
         >
-          <Trophy className="h-[1.15rem] w-[1.15rem]" strokeWidth={1.8} />
-        </motion.button>
+          <span
+            className={`underline decoration-1 underline-offset-[5px] transition-colors duration-200 group-hover/ratings:decoration-gray-900 ${
+              selection.kind === 'leaderboard'
+                ? 'decoration-gray-900'
+                : 'decoration-gray-300'
+            }`}
+          >
+            Ratings
+          </span>
+          <ArrowUpRight
+            aria-hidden="true"
+            strokeWidth={1.5}
+            className={`ml-1 h-3.5 w-3.5 transition-transform duration-200 motion-reduce:transition-none ${
+              selection.kind === 'leaderboard'
+                ? 'translate-x-0.5 -translate-y-0.5'
+                : 'group-hover/ratings:translate-x-0.5 group-hover/ratings:-translate-y-0.5'
+            }`}
+          />
+        </button>
 
         <AnimatePresence>
           {selection.kind === 'leaderboard' && (
@@ -891,7 +944,7 @@ export default function MountainsGlobe({
               role="dialog"
               aria-label={
                 selection.expanded
-                  ? 'All personal mountain rankings'
+                  ? 'All personal mountain ratings'
                   : 'Personal top 10 mountains'
               }
               initial={{ opacity: 0, scale: 0.97 }}
@@ -917,26 +970,26 @@ export default function MountainsGlobe({
                       opacity: { duration: 0.25 },
                     }
               }
-              className="mountain-leaderboard-popover absolute right-0 top-[calc(100%+0.65rem)] flex max-h-[calc(100dvh-11rem)] w-[min(22rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white/95 shadow-[0_18px_45px_rgba(15,23,42,0.18)] backdrop-blur-xl"
+              className="mountain-leaderboard-popover absolute left-0 top-[calc(100%+0.5rem)] flex max-h-[calc(100dvh-var(--site-header-height)-10rem)] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-[2px] bg-white shadow-paper"
             >
-              <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
+              <div className="flex items-start justify-between gap-4 px-6 pb-3 pt-5">
                 <div>
-                  <p className="text-xs font-medium uppercase tracking-[0.16em] text-gray-500">
+                  <h2 className="text-2xl font-normal leading-tight text-gray-950">
+                    Ratings
+                  </h2>
+                  <p className="mt-1 font-light italic text-gray-600">
                     {selection.expanded
-                      ? 'Personal rankings'
-                      : 'Personal top 10'}
-                  </p>
-                  <p className="mt-0.5 text-[11px] text-gray-400">
-                    Raw beauty · jaw-dropping factor
+                      ? `${rankedEntries.length} mountains, ranked`
+                      : 'My top ten'}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => dismissTransientSelection(true)}
-                  className="grid h-8 w-8 place-items-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-gray-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
-                  aria-label="Close mountain leaderboard"
+                  className="-mr-2 -mt-1 grid h-11 w-11 place-items-center rounded-full text-gray-500 transition-colors hover:bg-black/[0.04] hover:text-gray-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
+                  aria-label="Close mountain ratings"
                 >
-                  <X className="h-4 w-4" />
+                  <X className="h-5 w-5" />
                 </button>
               </div>
 
@@ -948,71 +1001,89 @@ export default function MountainsGlobe({
                   leaderboardScrollTopRef.current =
                     event.currentTarget.scrollTop;
                 }}
-                className="min-h-0 overflow-y-auto p-1.5"
+                className="min-h-0 overflow-y-auto overscroll-contain"
               >
-                {leaderboardEntries.map(({ entry, rank }) => {
-                  const podiumStyle =
-                    rank === 1
-                      ? 'border-amber-200/80 bg-amber-50/85 text-amber-950'
-                      : rank === 2
-                        ? 'border-slate-200 bg-slate-50/90 text-slate-900'
-                        : rank === 3
-                          ? 'border-orange-200/70 bg-orange-50/70 text-orange-950'
-                          : 'border-transparent text-gray-900 hover:bg-gray-100';
-
-                  return (
-                    <button
-                      type="button"
-                      key={entry.id}
-                      ref={(node) =>
-                        registerMarker(`leaderboard-${entry.id}`, node)
-                      }
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        openEntry(
-                          entry,
-                          event.currentTarget,
-                          `leaderboard-${entry.id}`,
-                        );
-                      }}
-                      className={`flex min-h-11 w-full items-center gap-3 rounded-xl border px-3 py-2 text-left text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gray-400 ${podiumStyle}`}
-                      aria-label={`Open ${entry.name}, ranked number ${rank} with a rating of ${entry.rating?.toFixed(1)} out of 10`}
-                    >
-                      <span className="w-7 shrink-0 text-center font-sans text-xs font-semibold tabular-nums opacity-70">
-                        #{rank}
-                      </span>
-                      <span className="min-w-0 flex-1 truncate">
-                        {entry.name}
-                      </span>
-                      <span aria-hidden="true" className="shrink-0">
-                        {countryFlag(entry.countryCode)}
-                      </span>
-                      <span className="shrink-0 font-sans text-xs font-semibold tabular-nums">
-                        {entry.rating?.toFixed(1)}
-                        <span className="font-normal opacity-55"> / 10</span>
-                      </span>
-                    </button>
-                  );
-                })}
+                <ol className="px-6">
+                  {leaderboardEntries.map(({ entry, rank }, index) => {
+                    // The first three places are set slightly larger; a darker
+                    // rule closes the group. No color or medals.
+                    const isPodium = index < 3;
+                    return (
+                      <li key={entry.id}>
+                        <button
+                          type="button"
+                          ref={(node) =>
+                            registerMarker(`leaderboard-${entry.id}`, node)
+                          }
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            openEntry(
+                              entry,
+                              event.currentTarget,
+                              `leaderboard-${entry.id}`,
+                            );
+                          }}
+                          className={`group flex min-h-11 w-full items-baseline gap-3.5 border-t text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gray-400 ${
+                            isPodium ? 'py-3.5' : 'py-2.5'
+                          } ${
+                            index === 0
+                              ? 'border-black/[0.14]'
+                              : index === 3
+                                ? 'border-black/[0.22]'
+                                : 'border-black/[0.08]'
+                          }`}
+                          aria-label={`Open ${entry.name}, ranked number ${rank} with a rating of ${entry.rating?.toFixed(1)} out of 10`}
+                        >
+                          <span
+                            className={`w-5 shrink-0 text-[0.85rem] tabular-nums ${
+                              isPodium ? 'text-gray-950' : 'text-gray-500'
+                            }`}
+                          >
+                            {rank}
+                          </span>
+                          <span
+                            className={`min-w-0 flex-1 truncate underline decoration-transparent decoration-1 underline-offset-4 transition-colors group-hover:decoration-black/30 ${
+                              isPodium
+                                ? 'text-[1.15rem] text-gray-950'
+                                : 'text-gray-900'
+                            }`}
+                          >
+                            {entry.name}
+                          </span>
+                          <span
+                            className={`shrink-0 tabular-nums ${
+                              isPodium
+                                ? 'text-[1.05rem] text-gray-950'
+                                : 'text-gray-600'
+                            }`}
+                          >
+                            {entry.rating?.toFixed(1)}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ol>
 
                 {!selection.expanded && rankedEntries.length > 10 && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      triggerHaptic();
-                      setSelection({ kind: 'leaderboard', expanded: true });
-                    }}
-                    className="mt-1 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-3 text-xs font-medium text-gray-600 transition hover:bg-gray-100 hover:text-gray-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gray-400"
-                    aria-label={`See all ${rankedEntries.length} rated mountains`}
-                  >
-                    <span aria-hidden="true" className="tracking-[0.18em]">
-                      •••
-                    </span>
-                    See all {rankedEntries.length}
-                  </button>
+                  <div className="px-6">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        triggerHaptic();
+                        setSelection({ kind: 'leaderboard', expanded: true });
+                      }}
+                      className="flex min-h-11 w-full items-center border-t border-black/[0.08] text-left text-[0.9rem] text-gray-600 underline decoration-transparent decoration-1 underline-offset-4 transition-colors hover:text-gray-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gray-400"
+                      aria-label={`See all ${rankedEntries.length} rated mountains`}
+                    >
+                      <span className="underline decoration-gray-300 underline-offset-4">
+                        See all {rankedEntries.length}
+                      </span>
+                    </button>
+                  </div>
                 )}
 
-                <p className="mx-2 mb-2 mt-2 border-t border-gray-100 pt-3 text-[11px] leading-[1.55] text-gray-500">
+                <p className="mt-2 border-t border-black/[0.08] px-6 pb-5 pt-4 text-[0.8rem] font-light italic leading-relaxed text-gray-500">
                   Ranked for raw beauty and jaw-dropping impact—especially
                   jagged granite, sharp peaks, and high contrast. Personal
                   opinion only; accessibility and hiking infrastructure are not
@@ -1124,7 +1195,7 @@ export default function MountainsGlobe({
                         </span>
                         <span
                           aria-hidden="true"
-                          className="absolute right-0 top-0 grid h-5 min-w-5 place-items-center rounded-full border-2 border-white bg-gray-950 px-1 font-sans text-[10px] font-semibold leading-none text-white shadow-sm"
+                          className="absolute right-0 top-0 grid h-5 min-w-5 place-items-center rounded-full border-2 border-white bg-gray-950 px-1 text-[10px] font-medium leading-none text-white"
                         >
                           {cluster.entries.length}
                         </span>
@@ -1146,58 +1217,55 @@ export default function MountainsGlobe({
                               ? { left: compactPickerLeft }
                               : undefined
                           }
-                          className={`pointer-events-auto absolute ${isCompactStage ? '' : horizontalPlacement} ${verticalPlacement} w-64 max-w-[calc(100vw-1rem)] overflow-hidden rounded-2xl border border-gray-200 bg-white/95 shadow-[0_18px_45px_rgba(15,23,42,0.18)] backdrop-blur-xl`}
+                          className={`pointer-events-auto absolute ${isCompactStage ? '' : horizontalPlacement} ${verticalPlacement} w-64 max-w-[calc(100vw-1rem)] overflow-hidden rounded-[2px] bg-white shadow-paper`}
                         >
-                          <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
-                            <p className="text-xs font-medium uppercase tracking-[0.16em] text-gray-500">
+                          <div className="flex items-center justify-between pl-4 pr-2">
+                            <p className="text-lg font-normal text-gray-950">
                               Mountains nearby
                             </p>
                             <button
                               type="button"
                               onClick={() => dismissTransientSelection(true)}
-                              className="grid h-8 w-8 place-items-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-gray-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
+                              className="-mr-2 grid h-11 w-11 place-items-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-gray-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
                               aria-label="Close destination list"
                             >
                               <X className="h-4 w-4" />
                             </button>
                           </div>
-                          <div className="max-h-[min(20rem,48vh)] overflow-y-auto p-1.5">
+                          <ul className="max-h-[min(20rem,48vh)] overflow-y-auto px-4 pb-1">
                             {clusterEntriesForList(cluster).map(({ entry }) => (
-                              <button
-                                type="button"
-                                key={entry.id}
-                                onClick={(event) => {
-                                  event.stopPropagation();
-                                  openEntry(
-                                    entry,
-                                    event.currentTarget,
-                                    cluster.id,
-                                  );
-                                }}
-                                className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left text-sm text-gray-900 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gray-400 ${
-                                  entry.status === 'visited'
-                                    ? 'bg-amber-50/70 shadow-[inset_0_0_0_1px_rgba(217,119,6,0.1),0_0_16px_rgba(251,191,36,0.1)] hover:bg-amber-50 focus-visible:bg-amber-50'
-                                    : 'hover:bg-gray-100 focus-visible:bg-gray-100'
-                                }`}
-                                aria-label={`Open ${entry.name}, ${COUNTRY_NAMES[entry.countryCode]}, ${entry.status === 'visited' ? 'visited' : 'to do'}`}
-                              >
-                                <span className="min-w-0 truncate">
-                                  {entry.name}
-                                </span>
-                                <span
-                                  aria-hidden="true"
-                                  className="flex shrink-0 items-center gap-2"
+                              <li key={entry.id}>
+                                <button
+                                  type="button"
+                                  onClick={(event) => {
+                                    event.stopPropagation();
+                                    openEntry(
+                                      entry,
+                                      event.currentTarget,
+                                      cluster.id,
+                                    );
+                                  }}
+                                  className="group flex min-h-11 w-full items-baseline justify-between gap-3 border-t border-black/[0.08] py-2.5 text-left text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gray-400"
+                                  aria-label={`Open ${entry.name}, ${COUNTRY_NAMES[entry.countryCode]}, ${entry.status === 'visited' ? 'visited' : 'to do'}`}
                                 >
-                                  {entry.status === 'visited' && (
-                                    <span className="rounded-full bg-amber-100/80 px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.1em] text-amber-900">
-                                      Visited
-                                    </span>
-                                  )}
-                                  {countryFlag(entry.countryCode)}
-                                </span>
-                              </button>
+                                  <span className="min-w-0 truncate underline decoration-transparent decoration-1 underline-offset-4 transition-colors group-hover:decoration-black/30">
+                                    {entry.name}
+                                  </span>
+                                  <span
+                                    aria-hidden="true"
+                                    className="flex shrink-0 items-center gap-2"
+                                  >
+                                    {entry.status === 'visited' && (
+                                      <span className="text-[0.8rem] font-light italic text-gray-500">
+                                        Visited
+                                      </span>
+                                    )}
+                                    {countryFlag(entry.countryCode)}
+                                  </span>
+                                </button>
+                              </li>
                             ))}
-                          </div>
+                          </ul>
                         </motion.div>
                       )}
                     </AnimatePresence>
@@ -1249,7 +1317,7 @@ export default function MountainsGlobe({
                           }}
                           exit={{ opacity: 0, scale: 0.96 }}
                           transition={markerTransition}
-                          className="mountain-detail-link pointer-events-auto flex h-11 max-w-[min(15rem,80vw)] items-center gap-1.5 rounded-full border border-gray-200 bg-white/95 px-3 text-sm text-gray-950 shadow-[0_8px_24px_rgba(15,23,42,0.15)] backdrop-blur-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-offset-2"
+                          className="mountain-detail-link pointer-events-auto flex h-11 max-w-[min(15rem,80vw)] items-center gap-1.5 rounded-[2px] bg-white px-3 text-sm text-gray-950 shadow-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-offset-2"
                           aria-label={`Open ${entry.name} details`}
                         >
                           <span className="truncate">{entry.name}</span>
@@ -1339,7 +1407,7 @@ export default function MountainsGlobe({
             })}
 
           {!webglAvailable && (
-            <div className="absolute inset-0 grid place-items-center rounded-full border border-dashed border-gray-300 bg-white/90 p-8">
+            <div className="absolute inset-0 grid place-items-center bg-white/90 p-8">
               <div className="max-h-[80%] w-full max-w-lg overflow-y-auto text-center">
                 <p className="text-sm text-gray-600">
                   The interactive globe is unavailable here. Explore the
@@ -1373,13 +1441,13 @@ export default function MountainsGlobe({
             ref={modalContentRef}
             forceMount
             onClose={closeEntry}
-            overlayClassName={`mountain-modal-overlay !z-[70] bg-gray-950/60 backdrop-blur-[2px] ${
+            overlayClassName={`mountain-modal-overlay !z-[70] bg-white/75 ${
               isModalClosing ? 'is-closing' : ''
             }`}
             closeButtonClassName={
               selectedEntry.image
-                ? '!right-3 !top-3 !h-11 !w-11 border border-white/60 bg-white/85 text-gray-700 opacity-100 shadow-[0_4px_16px_rgba(15,23,42,0.12)] backdrop-blur-sm hover:bg-white'
-                : '!right-3 !top-3 !h-11 !w-11 border border-gray-200 bg-white/95 text-gray-700 opacity-100 shadow-[0_4px_16px_rgba(15,23,42,0.08)] hover:border-gray-300 hover:bg-gray-50 sm:!right-4 sm:!top-4'
+                ? '!right-3 !top-3 !h-11 !w-11 rounded-full bg-white/90 text-gray-700 opacity-100 hover:bg-white hover:text-gray-950'
+                : '!right-3 !top-3 !h-11 !w-11 rounded-full text-gray-500 opacity-100 hover:bg-black/[0.04] hover:text-gray-950'
             }
             onEscapeKeyDown={(event) => {
               event.preventDefault();
@@ -1389,9 +1457,9 @@ export default function MountainsGlobe({
               event.preventDefault();
               closeEntry();
             }}
-            className={`mountain-modal !z-[80] flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[26rem] flex-col overflow-hidden rounded-[1.5rem] bg-white p-0 shadow-[0_28px_90px_rgba(0,0,0,0.28)] focus:outline-none sm:rounded-[1.75rem] ${
-              selectedEntry.image ? 'border-0' : 'border-gray-200/80'
-            } ${isModalClosing ? 'is-closing' : ''}`}
+            className={`mountain-modal !z-[80] flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[26rem] flex-col overflow-hidden rounded-[2px] border-0 bg-white p-0 shadow-paper focus:outline-none sm:rounded-[2px] ${
+              isModalClosing ? 'is-closing' : ''
+            }`}
             onCloseAutoFocus={(event) => {
               event.preventDefault();
             }}
@@ -1404,117 +1472,85 @@ export default function MountainsGlobe({
           >
             <div className="min-h-0 overflow-y-auto overscroll-contain">
               {selectedEntry.image ? (
-                <div className="border-b border-gray-100">
-                  <EntryHeroPhoto entry={selectedEntry} />
-                </div>
+                <EntryHeroPhoto entry={selectedEntry} />
               ) : (
-                <div className="flex items-center gap-2 border-b border-gray-100 pb-4 pl-5 pr-16 pt-6 sm:pl-7 sm:pr-20">
-                  <span
-                    aria-hidden="true"
-                    className={`h-8 w-1 shrink-0 rounded-full ${
-                      selectedEntry.status === 'visited'
-                        ? 'bg-gray-900'
-                        : 'bg-gray-300'
-                    }`}
-                  />
-                  <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-gray-500">
-                    {selectedEntry.type} ·{' '}
-                    {selectedEntry.status === 'visited'
-                      ? 'Visited · No photograph'
-                      : 'To do'}
-                  </p>
-                </div>
+                <EntryCoordinatePlate entry={selectedEntry} />
               )}
-              <div className="p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-7">
-                <div className="min-w-0">
-                  <DialogHeader className="min-w-0 text-left">
-                    {selectedEntry.image && (
-                      <div className="flex flex-wrap items-center gap-2 text-[10px] font-medium uppercase tracking-[0.2em] text-gray-500">
-                        <span>{selectedEntry.type}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>
-                          {selectedEntry.status === 'visited'
-                            ? 'Visited'
-                            : 'To do'}
-                        </span>
-                      </div>
-                    )}
-                    <div className="flex items-start justify-between gap-4">
-                      <DialogTitle className="min-w-0 break-words text-2xl font-semibold leading-[1.12] tracking-[-0.025em] text-gray-950 sm:text-[1.7rem]">
-                        {selectedEntry.name}
-                      </DialogTitle>
-                      {selectedEntry.status === 'visited' &&
-                        typeof selectedEntry.rating === 'number' && (
-                          <span
-                            className="shrink-0 whitespace-nowrap pt-0.5 text-lg font-medium tabular-nums text-gray-800"
-                            aria-label={`Personal rating: ${selectedEntry.rating.toFixed(1)} out of 10`}
-                          >
-                            {selectedEntry.rating.toFixed(1)}
-                            <span className="ml-1 text-xs font-normal text-gray-400">
-                              / 10
-                            </span>
-                          </span>
-                        )}
-                    </div>
-                    <p className="break-words pt-1 text-sm leading-6 text-gray-500">
-                      <span aria-hidden="true" className="mr-1.5">
-                        {countryFlag(selectedEntry.countryCode)}
-                      </span>
-                      {selectedEntry.region} ·{' '}
-                      {COUNTRY_NAMES[selectedEntry.countryCode]}
-                    </p>
-                    {selectedEntry.description ? (
-                      <DialogDescription className="whitespace-pre-line pt-2 text-base leading-7 text-gray-600">
-                        {selectedEntry.description}
-                      </DialogDescription>
-                    ) : (
-                      <DialogDescription className="sr-only">
-                        {`${selectedEntry.name}, ${selectedEntry.status === 'visited' ? 'visited' : 'to do'}.`}
-                      </DialogDescription>
-                    )}
-                  </DialogHeader>
-                  <dl className="mt-5 space-y-3 border-t border-gray-100 pt-4 text-xs leading-5">
-                    <div className="grid grid-cols-[4rem_minmax(0,1fr)] gap-3">
-                      <dt className="text-gray-400">Airport</dt>
-                      <dd className="min-w-0 break-words text-gray-600">
-                        {selectedEntry.gatewayAirport.name} (
-                        {selectedEntry.gatewayAirport.code})
-                        {selectedEntry.gatewayAirport.note && (
-                          <span className="text-gray-500">
-                            {' '}
-                            · {selectedEntry.gatewayAirport.note}
-                          </span>
-                        )}
-                      </dd>
-                    </div>
-                    {selectedEntry.park && (
-                      <div className="grid grid-cols-[4rem_minmax(0,1fr)] gap-3">
-                        <dt className="text-gray-400">Park</dt>
-                        <dd className="min-w-0 break-words text-gray-600">
-                          {selectedEntry.park}
+              <div className="px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-6 sm:px-7 sm:pb-6">
+                <DialogHeader className="min-w-0 space-y-0 text-left">
+                  <DialogTitle className="break-words text-[1.75rem] font-normal leading-[1.15] tracking-normal text-gray-950">
+                    {selectedEntry.name}
+                  </DialogTitle>
+                  <p className="break-words pt-1.5 font-light italic text-gray-600">
+                    {selectedEntry.region},{' '}
+                    {COUNTRY_NAMES[selectedEntry.countryCode]}
+                  </p>
+                  {selectedEntry.description ? (
+                    <DialogDescription className="whitespace-pre-line pt-4 text-base leading-7 text-gray-700">
+                      {selectedEntry.description}
+                    </DialogDescription>
+                  ) : (
+                    <DialogDescription className="sr-only">
+                      {`${selectedEntry.name}, ${selectedEntry.status === 'visited' ? 'visited' : 'to do'}.`}
+                    </DialogDescription>
+                  )}
+                </DialogHeader>
+                <dl className="mt-6 grid grid-cols-[6.5rem_minmax(0,1fr)] gap-y-2 text-[0.9rem] leading-6">
+                  <dt className="text-gray-500">Status</dt>
+                  <dd className="text-gray-900">
+                    {selectedEntry.status === 'visited' ? 'Visited' : 'To do'}
+                  </dd>
+                  {selectedEntry.status === 'visited' &&
+                    (typeof selectedEntry.rating === 'number' ||
+                      selectedEntry.ratingNote) && (
+                      <>
+                        <dt className="text-gray-500">My rating</dt>
+                        <dd className="break-words tabular-nums text-gray-900">
+                          {typeof selectedEntry.rating === 'number'
+                            ? `${selectedEntry.rating.toFixed(1)} of 10`
+                            : selectedEntry.ratingNote}
                         </dd>
-                      </div>
+                      </>
                     )}
-                  </dl>
-                  <div className="mt-4">
-                    <a
-                      href={selectedEntry.mapUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={triggerHaptic}
-                      className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-gray-200 bg-gray-50/80 text-sm text-gray-700 shadow-sm transition hover:-translate-y-0.5 hover:border-gray-400 hover:bg-white hover:text-gray-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2 motion-reduce:hover:translate-y-0"
-                      aria-label={`Open ${selectedEntry.name} in Google Maps`}
-                    >
-                      <Image
-                        src="/images/icons/pin.png"
-                        alt=""
-                        width={18}
-                        height={18}
-                        className="h-[18px] w-[18px] object-contain"
-                      />
-                      <span>View on Google Maps</span>
-                    </a>
-                  </div>
+                  <dt className="text-gray-500">Fly into</dt>
+                  <dd className="break-words text-gray-900">
+                    {selectedEntry.gatewayAirport.name} (
+                    {selectedEntry.gatewayAirport.code})
+                    {selectedEntry.gatewayAirport.note && (
+                      <span className="text-gray-500">
+                        , {selectedEntry.gatewayAirport.note}
+                      </span>
+                    )}
+                  </dd>
+                  {selectedEntry.park && (
+                    <>
+                      <dt className="text-gray-500">Park</dt>
+                      <dd className="break-words text-gray-900">
+                        {selectedEntry.park}
+                      </dd>
+                    </>
+                  )}
+                </dl>
+                <div
+                  className={`mt-6 flex items-center gap-4 border-t border-black/[0.08] pt-2 text-[0.9rem] ${
+                    selectedEntry.image ? 'justify-between' : 'justify-end'
+                  }`}
+                >
+                  {selectedEntry.image && (
+                    <span className="min-w-0 truncate tabular-nums text-gray-500">
+                      {formatCoordinates(selectedEntry.location, 4)}
+                    </span>
+                  )}
+                  <a
+                    href={selectedEntry.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={triggerHaptic}
+                    className="inline-flex min-h-11 shrink-0 items-center rounded-sm text-gray-900 underline decoration-gray-300 decoration-1 underline-offset-[5px] transition-colors duration-200 hover:decoration-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2"
+                    aria-label={`Open ${selectedEntry.name} in Google Maps`}
+                  >
+                    Open in Maps
+                  </a>
                 </div>
               </div>
             </div>

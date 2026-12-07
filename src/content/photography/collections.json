@@ -5,6 +5,8 @@
       "title": "Mount Baker",
       "description": "We did the Chain Lakes hike in pretty terrible weather: occasional rain, thick clouds, and a slippery trail. The clouds blocked the sunlight and muted the fall colors around Mount Baker, but the trail itself was amazing. As the name suggests, it links a series of glacial lakes tucked into the valleys. It was only 6 or 7 miles, but the view kept changing with every step.\n\nThe road was closed to incoming traffic from 7 a.m. to 4 p.m., so we had the trail mostly to ourselves. The moody weather made everything feel even quieter, and we really enjoyed being alone in the woods.",
       "coverImage": "/images/collections/Baker2026/cover.jpg",
+      "coverWidth": 1440,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/Baker2026/Baker2026_1.JPG",
         "/images/collections/Baker2026/Baker2026_2.JPG",
@@ -33,6 +35,8 @@
       "title": "Mount Rainier NP 2026",
       "description": "My second time at Rainier. A sunny day on a weekend meant the trail was absolutely packed. Snow from the day before had left the roads in rough shape, and we ended up hiking the Skyline Trail over two days.\n\nSnow covered much of the iconic golden-red huckleberry foliage. Surprisingly, the leaves only seemed to turn bright red when the sunlight hit them at a certain angle. I couldn't find a good angle to get both the bushes and Mount Rainier in the same frame, but we really enjoyed the hike.",
       "coverImage": "/images/collections/Rainier2026/cover.jpg",
+      "coverWidth": 1440,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/Rainier2026/Rainier2026_1.JPG",
         "/images/collections/Rainier2026/Rainier2026_2.JPG",
@@ -54,6 +58,8 @@
       "title": "The Alsace",
       "description": "Strasbourg and Colmar are as Alsatian as it gets. I liked Strasbourg a lot—it basically runs on German hardware and French software. The tram is efficient, making it easy to get from the train station to downtown.\n\nThe historic neighborhoods are just across the river from the newer developments, so like many European cities, you get to enjoy both.\n\nColmar was so beautiful and curated that it almost feels like Disneyland, with surreal buildings, crowds of tourists, overpriced souvenirs, and generic shops.",
       "coverImage": "/images/collections/Alsace/cover.jpg",
+      "coverWidth": 810,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/Alsace/Alsace_1.JPG",
         "/images/collections/Alsace/Alsace_2.JPG",
@@ -74,6 +80,8 @@
       "title": "Catalonia",
       "description": "Quick 4-day trip to Barcelona and coastal Catalonia with my mom. Thanks to the cool breeze from the Mediterranean, the weather was great, while regions outside the Iberian Peninsula were experiencing a record heat wave.\n\nI explored Eixample in depth and were really amazed by how Barcelonans designed the city to be optimized for walking and public transit. A typical 4-lane road has been repurposed into two dedicated bus lanes, with wide sidewalks and seating in the middle.\n\nThis pattern is ubiquitous. Buses run straight, diagonal, and vertical routes, moving through the city without needing to turn much—almost like a shuttle network.",
       "coverImage": "/images/collections/Catalonia/cover.jpg",
+      "coverWidth": 1620,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/Catalonia/Catalonia_1.JPG",
         "/images/collections/Catalonia/Catalonia_2.jpg",
@@ -99,6 +107,8 @@
       "title": "Paris Pt.2",
       "description": "Third time in Paris, still one of my favorite cities. The buildings feel more decorative and curated than Barcelona.\n\nI sat along the Seine at midnight with my friend Tavish, who ended up talking with strangers from Colombia in Spanish and somehow made them cry. People just felt sincere, and emotions felt real in Paris.",
       "coverImage": "/images/collections/Paris26/cover.jpg",
+      "coverWidth": 1620,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/Paris26/Paris26_1.JPG",
         "/images/collections/Paris26/Paris26_2.JPG",
@@ -123,6 +133,8 @@
       "title": "Annecy",
       "description": "Quick detour from Geneva, Annecy was just a 1 hour train ride away. One of the most beautiful lakes in France, maybe even in all of Europe.\n\nBefore going, I was afraid the town would be as touristy as Colmar, but thanks to the lake and its more developed urban infrastructure, it didn’t feel that way. The old town was crowded and busy, but the real highlight was along the lake.\n\nThat’s where it truly shines. People biking, swimming, playing volleyball, and hanging out with friends until dark. It felt so relaxed that life there almost seemed unreal.",
       "coverImage": "/images/collections/annecy/cover.jpg",
+      "coverWidth": 1620,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/annecy/annecy_1.JPG",
         "/images/collections/annecy/annecy_2.JPG",
@@ -147,6 +159,8 @@
       "title": "Mount Fitz Roy",
       "description": "I’ve been dreaming of this place for years. Fitz Roy’s jagged silhouette is also the logo of the Patagonia brand. We waited two days for the Patagonian wind to calm down, and on Friday we hiked into the valley.\n\nThe fall foliage and snow-capped peaks made it even more beautiful. In this moment, I’m not sure I’ve ever seen a more beautiful mountain in the world.",
       "coverImage": "/images/collections/fitzroy2026/cover.jpg",
+      "coverWidth": 1619,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/fitzroy2026/fitzroy2026_1.JPG",
         "/images/collections/fitzroy2026/fitzroy2026_2.JPG",
@@ -169,6 +183,8 @@
       "title": "Los Glaciares NP",
       "description": "Only from the sky could we truly understand how Los Glaciares National Park got its name. Glaciers of every size merge and weave together before rushing into alpine lakes from the Patagonian highlands. This is just one of the most famous Moreno Glacier.\n\nWe hiked the trail with two new friends we met along the way, and the whole experience felt magical.",
       "coverImage": "/images/collections/glacier2026/cover.jpg",
+      "coverWidth": 1440,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/glacier2026/glacier2026_1.JPG",
         "/images/collections/glacier2026/glacier2026_2.JPG",
@@ -189,6 +205,8 @@
       "title": "Torres Del Paine NP",
       "description": "Torres del Paine sits in southern Chilean Patagonia. The roads were rough and unpaved, but the restrooms, stores, and lodges were exceptionally well maintained.\n\nThe weather changed constantly and could be harsh, but the landscape was both majestic and peaceful. We couldn’t hike the famous W or O trek due to winter closures, so we drove around the instead to enjoy its beauty from different angles.",
       "coverImage": "/images/collections/tdp2026/cover.jpg",
+      "coverWidth": 1619,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/tdp2026/tdp2026_1.JPG",
         "/images/collections/tdp2026/tdp2026_2.JPG",
@@ -211,6 +229,8 @@
       "title": "Water, Bridges, and Kunming",
       "description": "These photos were taken along the newly constructed elevated Green Lake walkway, the suspension pavilion at Dianchi, and various scenes around the Mile Temple. Kunming is still undergoing extensive redevelopment and new construction, gradually transforming from the quiet city I grew up in into a more touristy destination. I liked many of these renovations as they have created more spaces for walking and biking, and repurposed older buildings into tea houses, cafes, places to slow down and relax.",
       "coverImage": "/images/collections/kunming2025/cover.jpg",
+      "coverWidth": 1620,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/kunming2025/kunming2025_6.JPG",
         "/images/collections/kunming2025/kunming2025_15.JPG",
@@ -234,6 +254,8 @@
       "title": "Tokyo 2025",
       "description": "Tokyo is by far my favorite city as a transit and urban design enthusiast. It offers an incredibly extensive public transportation network with monorails, JR lines, subways, and the Shinkansen. They all running with amazing punctuality and frequency.\n\nRush hours can be overwhelming, especially at major transfer hubs along the Yamanote Line, but traveling off-peak is simply a pleasure.\n\nI took short walks through neighborhoods like Daiba, Marunouchi, Jiyugaoka, and Nakameguro, and it’s impossible to pick a favorite. Each area feels equally vibrant, with walkable streets and thoughtfully mixed-use buildings that make the city feel so alive.",
       "coverImage": "/images/collections/Tokyo2025/cover.jpg",
+      "coverWidth": 1440,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/Tokyo2025/Tokyo2025_19.jpg",
         "/images/collections/Tokyo2025/Tokyo2025_10.jpg",
@@ -262,6 +284,8 @@
       "title": "Shizuoka",
       "description": "I traveled to Fujikawa and Shimizu to view Mt. Fuji, and passed by the Shimizu/Shizuoka area.\n\nIt was the home to one of Japan’s most important deep-water ports, Shimizu serves as a major hub for exports such as frozen tuna, paper products, and industrial goods, with ships, trucks, and logistics moving in a steady rhythm throughout the day.\n\nDespite the constant flow of freight, the infrastructure is immaculate: streets are clean, rivers are lined with pedestrian walkways, and the city functions with quiet efficiency.\n\nMany buildings here date back to the 1970s and 80s, and as people gravitate toward Tokyo, the remaining shops and restaurants feel quieter, with owners sitting outside waiting for customers, leaving me unsure whether I arrived during an off-peak hour or it's just how the city now lives day to day.",
       "coverImage": "/images/collections/Shizuoka2025/cover.jpg",
+      "coverWidth": 1440,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/Shizuoka2025/Shizuoka2025_3.jpg",
         "/images/collections/Shizuoka2025/Shizuoka2025_2.jpg",
@@ -279,6 +303,8 @@
       "title": "Kauai and Hawaii",
       "description": "A recent trip to Kauai and the Big Island. Kauai felt rugged and understated; its raw, organic architecture matched the island’s peaceful, tropical rainforest vibe. The Big Island, on the other hand, felt young and volcanic, with more refined infrastructure.\n\nAlong the sunny Kona coast, I saw many 60s–70s island-brutalism buildings with large open atriums, while just east of the mountains, the landscape shifts into jungle.\n\nParts of the Big Island reminded me of Iceland; they all share the same volcanic island energy, but the Big Island was just lusher, warmer, and more relaxed.",
       "coverImage": "/images/collections/hawaii2025/cover.jpg",
+      "coverWidth": 1440,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/hawaii2025/hawaii2025_13.JPG",
         "/images/collections/hawaii2025/hawaii2025_10.JPG",
@@ -300,6 +326,8 @@
       "title": "Foliage Report 2025",
       "description": "Fall 2025 — photos taken in the Adirondacks, Catskills, and Prospect Park. With the lack of rain, the foliage looked pale and muted; instead of changing colors, the leaves dried and crinkled. Even so, we still got some great hikes.",
       "coverImage": "/images/collections/fall2025/cover.jpg",
+      "coverWidth": 1440,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/fall2025/fall2025_8.jpg",
         "/images/collections/fall2025/fall2025_10.jpg",
@@ -320,6 +348,8 @@
       "title": "Banff NP 2025",
       "description": "Revisited Banff over the Labour Day weekend. The park wasn’t as crowded as I expected. Popular scenic spots were busy as usual, but the hiking trails were surprisingly quiet.\n\nSadly, with climate change, Alberta’s wildfire season has stretched into early September. Banff town was about 10 degrees above the historical average, and a light smog covered over the park.\n\nThe scenery felt like only 60–70% of Banff’s full potential, but even so, it’s still one of the most beautiful parts of the Rockies.",
       "coverImage": "/images/collections/banff2025/cover.jpg",
+      "coverWidth": 1440,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/banff2025/banff2025_5.JPG",
         "/images/collections/banff2025/banff2025_10.JPG",
@@ -341,6 +371,8 @@
       "title": "Presidio",
       "description": "Thanks to the jet lag, I woke up at 4:30 and headed straight to Twin Peaks. The city was chilly and completely covered in fog when I reached the Christmas Tree lookout, despite checking the webcam before stepping out.\n\nThe driver joked that I wouldn't spend a minute there and took me downhill. I then caught another train to Presidio/Crissy Field, where the conditions were much better, with the soft morning light being just right.",
       "coverImage": "/images/collections/sf25/cover.jpg",
+      "coverWidth": 1619,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/sf25/sf25_3.JPG",
         "/images/collections/sf25/sf25_10.JPG",
@@ -359,6 +391,8 @@
       "title": "Urbanism of Paris",
       "description": "Paris really feels like peak urbanism — a city and transit system designed for everyone, not just commuters. Even during off-peak hours and weekends, trains and buses run every 3–5 minutes. The layout is also insanely well-designed, thanks to Haussmann.\n\nGreen spaces are everywhere, streets and aves interweave which is far more interesting to explore on foot/bike compared to cities on a grid. The buildings all share that iconic zinc roof, brings uniformly to the skyline.",
       "coverImage": "/images/collections/paris25/cover.jpg",
+      "coverWidth": 1620,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/paris25/paris25_5.JPG",
         "/images/collections/paris25/paris25_10.JPG",
@@ -383,6 +417,8 @@
       "title": "Iceland - Snæfellsnes",
       "description": "This was our last stop in Iceland. Located near the Westfjords, we took a ferry directly here. This peninsula is another picturesque destination, stretching from east to west.\n\nIts north and south shores are divided by a central mountain range, with the south coast forming a vast flat plain that gives you unobstructed views from the mountains all the way to the sea.",
       "coverImage": "/images/collections/iceland-peninsula/cover.jpg",
+      "coverWidth": 1440,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/iceland-peninsula/iceland-peninsula_4.JPG",
         "/images/collections/iceland-peninsula/iceland-peninsula_10.JPG",
@@ -406,6 +442,8 @@
       "title": "Iceland – Westfjords",
       "description": "Absolutely the cream of the crop in Iceland. The Westfjords feel like their own little country within Iceland. This region is geologically older than the “mainland” and deserves a dedicated tour, even though some roads are gravel.\n\nThe Westfjords combine nearly every type of scenery Iceland is known for snow capped peaks alongside with bare rocky mountains, waterfalls, beaches, and ocean views all bundled together.\n\nThanks to this unique geography, the Westfjords are known for their microclimates, much like coastal California. You don’t even have to be lucky to see rainbows, they seem to grow right out of the landscape.",
       "coverImage": "/images/collections/iceland-west/cover.jpg",
+      "coverWidth": 1440,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/iceland-west/iceland-west_28.JPG",
         "/images/collections/iceland-west/iceland-west_10.JPG",
@@ -443,6 +481,8 @@
       "title": "Iceland – North Iceland",
       "description": "The drive from Egilsstaðir to Akureyri feels like shuttling through different worlds in minutes. You might see endless lava fields, and in the blink of an eye, they turn into lush green grasslands, only to be surrounded moments later by snow-capped mountains.\n\nIt was fickle and magical. From Akureyri to Búðardalur, the landscape becomes more predictable, with endless fenced farmlands and scattered villages. This area has some of the most fertile land in Iceland.\n\nAlthough the fields are fenced and look empty, they’re often growing wheat-one of Iceland’s most common crops, mainly used to feed livestock like sheep and horses—taking advantage of the long summer daylight.",
       "coverImage": "/images/collections/iceland-north/cover.jpg",
+      "coverWidth": 1619,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/iceland-north/iceland-north_1.JPG",
         "/images/collections/iceland-north/iceland-north_10.JPG",
@@ -461,6 +501,8 @@
       "title": "Iceland – East Fjords",
       "description": "The Ring Road along the East Fjords is one of the most scenic drives on the island. The town of Djúpivogur serves as the gateway to the fjords.\n\nBeyond this point lies an endless series of drives in and out of various fjords, covered in moss or bare rock, drop straight into the ocean. Sometimes, waterfalls rush from the cliffs directly into the sea, it was absolutely jaw dropping.\n\nEach fjord is geographically close, but the landscapes vary drastically.",
       "coverImage": "/images/collections/iceland-east/cover.jpg",
+      "coverWidth": 1440,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/iceland-east/iceland-east_11.JPG",
         "/images/collections/iceland-east/iceland-east_10.JPG",
@@ -482,6 +524,8 @@
       "title": "Iceland – Southern Coast",
       "description": "The southern coast is the iconic image of Iceland that most people picture, featuring famous attractions like Seljalandsfoss, Diamond Beach, Black Sand Beach, and Glacier Lagoon—they are all over social media. The weather here changes constantly due to the meeting of Arctic and Atlantic winds, which interact with glaciers and mountains. During our first two days, we experienced completely different weather, but the vibe was immaculate.",
       "coverImage": "/images/collections/iceland-south/cover.jpg",
+      "coverWidth": 1440,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/iceland-south/iceland-south_10.JPG",
         "/images/collections/iceland-south/iceland-south_1.JPG",
@@ -503,6 +547,8 @@
       "title": "Spring, in general",
       "description": "The spring vibe in the city is always immaculate with occasional rains, fresh greenery, and daily allergy spray. I took these photos at Brooklyn Botanic Garden, Hudson River Park, and Harsimus Cove.",
       "coverImage": "/images/collections/early_spring/cover.jpg",
+      "coverWidth": 1620,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/early_spring/early_spring_16.jpg",
         "/images/collections/early_spring/early_spring_10.jpg",
@@ -530,6 +576,8 @@
       "title": "Central Park in Bloom",
       "description": "Cherry Hill at Central Park was pacaked, yet the trees along the path leading there are just as good, if not better.",
       "coverImage": "/images/collections/central_park_25/cover.jpg",
+      "coverWidth": 1440,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/central_park_25/central_park25_9.jpg",
         "/images/collections/central_park_25/central_park25_10.jpg",
@@ -549,6 +597,8 @@
       "title": "NYC Postcard",
       "description": "I found this spot on Google Maps where you can see iconic architectures—the Statue of Liberty, Empire State Building, and Freedom Towe all in the same frame. It's everything you would expect in a NYC postcard.\n\nThe wind was strong, so I had to lower the tripod for more stability. Photos were taken at 200mm, but the images came out are as still very sharp.",
       "coverImage": "/images/collections/04-01-25-jerseyport/cover.jpg",
+      "coverWidth": 1619,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/04-01-25-jerseyport/jp25_5.jpg",
         "/images/collections/04-01-25-jerseyport/jp25_1.jpg",
@@ -562,6 +612,8 @@
       "title": "Bradley Beach",
       "description": "Foggy days are rarer than sunny days. We spent the night at Bradley Beach on the Jersey Shore. The beach houses there are well maintained, and the fog added an extra layer of mystery and elegance to the scene.",
       "coverImage": "/images/collections/bradleybeach25/cover.jpg",
+      "coverWidth": 1440,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/bradleybeach25/bradley25_1.jpg",
         "/images/collections/bradleybeach25/bradley25_10.jpg",
@@ -585,6 +637,8 @@
       "title": "Dia Beacon",
       "description": "I'm too superficial to appreciate art, especially modern art. Dia Beacon is an art museum in Beacon NY. The artworks are cool, but the most interesting part is the architecture itself - big windows with light blue curtains flowing freely like the skirts of wedding dresses, it was a truly dreamy moment.",
       "coverImage": "/images/collections/beacon-0301/cover.jpg",
+      "coverWidth": 1620,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/beacon-0301/beacon0301_16.jpg",
         "/images/collections/beacon-0301/beacon0301_1.jpg",
@@ -609,6 +663,8 @@
       "title": "Brooklyn Heights",
       "description": "Photos taken in Brooklyn Heights. Art Deco high rises are repurposed into residential buildings, alongside some well-maintained brownstones, tenements, and scattered abandoned factory buildings. It is a quiet but diverse neighborhood, a blend of history and modernity.",
       "coverImage": "/images/collections/bk-0223/cover.jpg",
+      "coverWidth": 1620,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/bk-0223/bk0223_5.jpg",
         "/images/collections/bk-0223/bk0223_2.jpg",
@@ -626,6 +682,8 @@
       "title": "Kunming in a Nutshell",
       "description": "This collection features photos from XunJin Street in my hometown, one of the latest developments in Kunming, filled with coffee shops seamlessly blending into a historical neighborhood. You can see people relaxing by the street, basking in Kunming’s iconic winter sunlight. This street is also a nutshell version of Kunming itself, it is slow-paced, with good weather, and people always on the lookout for drinks (tea, coffee, or anything but plain water). \n\nI also revisited my primary school (picture 3), which has been repurposed into a hotpot complex. I sneaked in through the public restroom, and the stairs still look just like they did back in the 2000s. But the playground has been turned into an outdoor food plaza with four subway exits shoulder to shoulder—one of the most ridiculous land redevelopments I’ve ever seen.",
       "coverImage": "/images/collections/kunming/cover.jpg",
+      "coverWidth": 1440,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/kunming/km_2025_10.JPG",
         "/images/collections/kunming/km_2025_1.JPG",
@@ -645,6 +703,8 @@
       "title": "Enter the Tre Cime",
       "description": "Hands down the best hike of 2024. Even though the trail was completely covered in snow, we enjoyed every moment of it. The Dolomites are truly one of the most stunning parts of the Alps.",
       "coverImage": "/images/collections/tre_cime/cover.jpg",
+      "coverWidth": 1619,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/tre_cime/tre_cime_11.JPG",
         "/images/collections/tre_cime/tre_cime_10.JPG",
@@ -671,6 +731,8 @@
       "title": "Summer Vibes in December",
       "description": "I’ve been working on this project for a month. It’s easy to take summer-like photos during the actual summer season, but December is the farthest month from summer especially in the Northeast, where Christmas lights and cold air strip away any remaining traces of warmth. How challenging is it to find summer elements during this time of year? \n\nIn this series, I tried to create photos with a summer vibe in the cold month of December, and make them indistinguishable from actual summer scenes, without any context. I hope you enjoy this collection.",
       "coverImage": "/images/collections/svid/cover.jpg",
+      "coverWidth": 700,
+      "coverHeight": 524,
       "images": [
         "/images/collections/svid/svidec_4.JPG",
         "/images/collections/svid/svidec_1.JPG",
@@ -690,6 +752,8 @@
       "title": "Urbanism of Hong Kong Pt.2",
       "description": "Jan 2024 Another layover day in Hong Kong—spent about five hours between flights, took a brief walk through Central (中環). Despite recent economic hiccups and political changes, HK remains incredibly walkable, clean, diverse, and well-organized.",
       "coverImage": "/images/collections/hk2025/cover.jpg",
+      "coverWidth": 1620,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/hk2025/hk_2025_1.JPG",
         "/images/collections/hk2025/hk_2025_10.JPG",
@@ -709,6 +773,8 @@
       "title": "Urbanism of Hong Kong Pt.1",
       "description": "Dec 2022. First time back home after three years of COVID travel restrictions. Because of the jetlag, I woke up early, had a feast at the hotel buffet, and took a walk around North Point (北角) on Hong Kong Island.\n\nMost of my photos were taken at North Point Ferry Pier—a quiet, almost anime-like spot with layers of beams and walls creating beautiful natural frames for the ocean view.",
       "coverImage": "/images/collections/hk2022/cover.jpg",
+      "coverWidth": 1620,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/hk2022/hk_2022_3.JPG",
         "/images/collections/hk2022/hk_2022_10.JPG",
@@ -733,6 +799,8 @@
       "title": "Seis am Schlern",
       "description": "This is a more relaxed part of the Dolomites, where everything is easily accessible by cable car. The mountain weather is unpredictable, much like what I experienced in Yunnan.\n\nI hiked the mountain behind the hotel in the morning, and it was completely fogged up for hours. But at the last moment, the sun came out, shining the entire Siusi Valley.",
       "coverImage": "/images/collections/siusi2024/cover.jpg",
+      "coverWidth": 1619,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/siusi2024/siusi_1.JPG",
         "/images/collections/siusi2024/siusi_10.JPG",
@@ -751,6 +819,8 @@
       "title": "Mohonk Mountain",
       "description": "Heading upstate or deep into New Jersey to see the fall foliage has been a must since day one. These photos were taken along the Lemon Squeeze trail at Mohonk Mountain.",
       "coverImage": "/images/collections/mohonk2024/cover.jpg",
+      "coverWidth": 1440,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/mohonk2024/mohonk_2024_10.JPG",
         "/images/collections/mohonk2024/mohonk_2024_1.JPG",
@@ -769,6 +839,8 @@
       "title": "Tasa Village",
       "description": "This is a Hani(哈尼族) owned village deep in Yunnan. The white ceramic tiles and green shaded windows reflect 80s Chinese architecture. Not the best looking, but they gave me a childhood flashback.",
       "coverImage": "/images/collections/tasa2024/cover.jpg",
+      "coverWidth": 1440,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/tasa2024/tasa_2024_1.JPG",
         "/images/collections/tasa2024/tasa_2024_10.JPG",
@@ -790,6 +862,8 @@
       "title": "Lake Como",
       "description": "Lake Como in rain",
       "coverImage": "/images/collections/como2024/cover.jpg",
+      "coverWidth": 1619,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/como2024/lake_como_4.JPG",
         "/images/collections/como2024/lake_como_10.JPG",
@@ -815,6 +889,8 @@
       "title": "Florence",
       "description": "Firenze (翡冷翠), a touristy town, but surprisingly home to some reasonably priced restaurants. After a late-night steak, I was walking back to the hotel when I looked up at the Florence Cathedral and suddenly found myself in tears. Later, I learned that this overwhelming excitement wasn’t unusual, it’s called Stendhal Syndrome, and fittingly, it originated right here in Florence.",
       "coverImage": "/images/collections/firenze/cover.jpg",
+      "coverWidth": 1620,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/firenze/firenze_11.JPG",
         "/images/collections/firenze/firenze_10.JPG",
@@ -835,6 +911,8 @@
       "title": "Yiliang Railway Station",
       "description": "My grandparents live in Yiliang. Before the Kunming-Shiling Highway was completed, we used to take trains to visit them. The station is now completely abandoned, with lots of tourists taking pictures because it was once used as a film set.\n\nMy mom took me there on the first day of 2025 to walk around and take pictures. Lots of good memories here.",
       "coverImage": "/images/collections/yiliang_01_25/cover.jpg",
+      "coverWidth": 1440,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/yiliang_01_25/yiliang0125_7.JPG",
         "/images/collections/yiliang_01_25/yiliang0125_2.JPG",
@@ -854,6 +932,8 @@
       "title": "Construction in Progress",
       "description": "A typical asphalt processing facility near my home.",
       "coverImage": "/images/collections/xpj2024/cover.jpg",
+      "coverWidth": 1440,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/xpj2024/xpj_2024_8.JPG",
         "/images/collections/xpj2024/xpj_2024_10.JPG",
@@ -875,6 +955,8 @@
       "title": "Sunrise in Asbury Park",
       "description": "Sunrise with snow-covered beach",
       "coverImage": "/images/collections/asbury_park/cover.jpg",
+      "coverWidth": 1440,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/asbury_park/asbury_park_2.JPG",
         "/images/collections/asbury_park/asbury_park_1.JPG",
@@ -892,6 +974,8 @@
       "title": "Wedding in Zhima",
       "description": "Zhima is a typical countryside village in Yunnan, with abundant farmland for vegetables and organically raised livestock. My grandma was born and raised here, so most of her siblings still live in the village.\n\nBefore college, Zhima was our default place to spend the Spring Festival, who wouldn’t want to celebrate one of the most important holidays with the whole family gang? I used to stay for several weeks at most.\n\nThis year, I made a day trip for a wedding, still the same fresh vegetables, hot dishes, and lively, chatty atmosphere everywhere. It was such a big contrast from where I live and work in Jersey.",
       "coverImage": "/images/collections/zhima_2025/cover.jpg",
+      "coverWidth": 1440,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/zhima_2025/zhima25_10.JPG",
         "/images/collections/zhima_2025/zhima25_2.JPG",
@@ -914,6 +998,8 @@
       "title": "Jersey City Sunset",
       "description": "A short sunset walk after work",
       "coverImage": "/images/collections/jc2024/cover.jpg",
+      "coverWidth": 1440,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/jc2024/jc_2024_5.JPG",
         "/images/collections/jc2024/jc_2024_2.JPG",
@@ -929,6 +1015,8 @@
       "title": "Cascade NP 2024",
       "description": "Cascade National Park 2024",
       "coverImage": "/images/collections/cascade24/cover.jpg",
+      "coverWidth": 1440,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/cascade24/cascade_24_2.JPG",
         "/images/collections/cascade24/cascade_24_1.JPG",
@@ -946,6 +1034,8 @@
       "title": "Mount Rainier NP 2024",
       "description": "Mount Rainier National Park, Skyline Trail",
       "coverImage": "/images/collections/rainier24/cover.jpg",
+      "coverWidth": 1440,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/rainier24/rainier_24_4.JPG",
         "/images/collections/rainier24/rainier_24_10.JPG",
@@ -964,6 +1054,8 @@
       "title": "Monterey and US Route 1",
       "description": "US Route 1, from San Francisco to the Julia Pfeiffer",
       "coverImage": "/images/collections/cali24/cover.jpg",
+      "coverWidth": 1619,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/cali24/cali_24_10.JPG",
         "/images/collections/cali24/cali_24_1.JPG",
@@ -983,6 +1075,8 @@
       "title": "Grand Canyon NP 2023",
       "description": "Grand Canyon National Park",
       "coverImage": "/images/collections/grandcanyon23/cover.jpg",
+      "coverWidth": 1619,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/grandcanyon23/gc_23_6.JPG",
         "/images/collections/grandcanyon23/gc_23_10.JPG",
@@ -1002,6 +1096,8 @@
       "title": "Monument Valley 2023",
       "description": "Monument Valley, stayed at the View Hotel",
       "coverImage": "/images/collections/monument23/cover.jpg",
+      "coverWidth": 1619,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/monument23/monument_23_6.JPG",
         "/images/collections/monument23/monument_23_10.JPG",
@@ -1020,6 +1116,8 @@
       "title": "American Wilderness",
       "description": "Photos taken in Page, AZ",
       "coverImage": "/images/collections/page23/cover.jpg",
+      "coverWidth": 1619,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/page23/page_23_2.JPG",
         "/images/collections/page23/page_23_1.JPG",
@@ -1033,6 +1131,8 @@
       "title": "Lake Minnewaska SP 2023",
       "description": "Lake Minnewaska in upstate NY, also the filmset of Severance S2E4",
       "coverImage": "/images/collections/minnewaska23/cover.jpg",
+      "coverWidth": 1619,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/minnewaska23/minnewaska_23_2.JPG",
         "/images/collections/minnewaska23/minnewaska_23_1.JPG",
@@ -1047,6 +1147,8 @@
       "title": "Yellowstone NP 2023",
       "description": "Yellowstone National Park",
       "coverImage": "/images/collections/yellowstone23/cover.jpg",
+      "coverWidth": 1619,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/yellowstone23/ys_23_6.JPG",
         "/images/collections/yellowstone23/ys_23_10.JPG",
@@ -1066,6 +1168,8 @@
       "title": "Grand Teton NP 2023",
       "description": "The best part of the Rockies",
       "coverImage": "/images/collections/teton23/cover.jpg",
+      "coverWidth": 1619,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/teton23/teton_23_5.JPG",
         "/images/collections/teton23/teton_23_2.JPG",
@@ -1081,6 +1185,8 @@
       "title": "Death Valley NP 2023",
       "description": "Death Valley National Park",
       "coverImage": "/images/collections/death_valley23/cover.jpg",
+      "coverWidth": 1619,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/death_valley23/dv_23_4.JPG",
         "/images/collections/death_valley23/dv_23_2.JPG",
@@ -1095,6 +1201,8 @@
       "title": "Joshua Tree NP 2023",
       "description": "Joshua Tree National Park",
       "coverImage": "/images/collections/joshua23/cover.jpg",
+      "coverWidth": 1619,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/joshua23/joshua_23_1.JPG",
         "/images/collections/joshua23/joshua_23_2.JPG",
@@ -1110,6 +1218,8 @@
       "title": "Banff NP 2022",
       "description": "Banff National Park and Yoho National Park in Alberta",
       "coverImage": "/images/collections/banff22/cover.jpg",
+      "coverWidth": 1619,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/banff22/banff_22_2.JPG",
         "/images/collections/banff22/banff_22_10.JPG",
@@ -1128,6 +1238,8 @@
       "title": "Rocky Mt NP 2022",
       "description": "Rocky Mountain National Park, photos were taken during my two visits in 2022",
       "coverImage": "/images/collections/rocky22/cover.jpg",
+      "coverWidth": 1619,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/rocky22/rocky_22_8.JPG",
         "/images/collections/rocky22/rocky_22_2.JPG",
@@ -1145,6 +1257,8 @@
       "title": "Great Sand Dunes NP 2022",
       "description": "The great sand dunes national park in Colorado",
       "coverImage": "/images/collections/sand_dune22/cover.jpg",
+      "coverWidth": 1619,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/sand_dune22/sand_dune_6.JPG",
         "/images/collections/sand_dune22/sand_dune_2.JPG",
@@ -1159,6 +1273,8 @@
       "title": "Haleakalā NP 2022",
       "description": "Haleakalā National Park and scenery from Maui Island",
       "coverImage": "/images/collections/maui22/cover.jpg",
+      "coverWidth": 1619,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/maui22/maui_22_1.JPG",
         "/images/collections/maui22/maui_22_2.JPG",
@@ -1173,6 +1289,8 @@
       "title": "Half Moon Bay 2022",
       "description": "Half Moon Bay, CA",
       "coverImage": "/images/collections/half_moon22/cover.jpg",
+      "coverWidth": 1619,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/half_moon22/half_moon_22_1.JPG",
         "/images/collections/half_moon22/half_moon_22_2.JPG",
@@ -1185,6 +1303,8 @@
       "title": "Crater Lake NP 2022",
       "description": "The crater lake national park, Oregon",
       "coverImage": "/images/collections/crater22/cover.jpg",
+      "coverWidth": 1619,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/crater22/crater_lake_2.JPG",
         "/images/collections/crater22/crater_lake_1.JPG",
@@ -1201,6 +1321,8 @@
       "title": "Olympic NP 2021",
       "description": "Olympic covered in snow, WA",
       "coverImage": "/images/collections/olympic21/cover.jpg",
+      "coverWidth": 1619,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/olympic21/olympic_21_4.JPG",
         "/images/collections/olympic21/olympic_21_2.JPG",
@@ -1216,6 +1338,8 @@
       "title": "Big Bend NP 2020",
       "description": "The big bend national park, TX. First time using my A7Riii camera, the dynamic range was just amazing.",
       "coverImage": "/images/collections/bigbend20/cover.jpg",
+      "coverWidth": 1619,
+      "coverHeight": 1080,
       "images": [
         "/images/collections/bigbend20/bigbend_6.JPG",
         "/images/collections/bigbend20/bigbend_2.JPG",
