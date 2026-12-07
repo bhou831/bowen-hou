@@ -872,7 +872,7 @@ export default function MountainsGlobe({
       </p>
 
       <div className="mountain-story-column pointer-events-none absolute left-4 right-4 top-4 z-30 md:bottom-8 md:left-8 md:right-auto md:top-8 md:flex md:w-[clamp(11.5rem,22vw,320px)] md:flex-col md:justify-between">
-        <div className="w-[calc(100%-6.5rem)] max-w-60 md:w-full md:max-w-none">
+        <div className="w-full max-w-60 md:max-w-none">
           <div className="flex items-baseline justify-between gap-3 text-[0.9rem] text-gray-600">
             <span className="whitespace-nowrap">Mountains visited</span>
             <span className="shrink-0 tabular-nums text-gray-900">
@@ -893,206 +893,195 @@ export default function MountainsGlobe({
             />
           </div>
         </div>
-        <p className="mountain-story-copy mt-5 max-w-[34rem] text-[0.95rem] leading-6 text-gray-600 md:mt-0 md:text-base md:leading-7">
-          Born in Yunnan, one of the most mountainous regions in the world, I
-          have always found a deep sense of serenity and belonging in the
-          mountains. This is a map of the peaks I have visited and my dream of
-          exploring every beautiful mountain I can reach.
-        </p>
-      </div>
-
-      <div
-        data-mountain-selection
-        className="mountain-leaderboard-control absolute right-4 top-[0.3rem] z-50 md:left-8 md:right-auto md:top-[3.8rem]"
-      >
-        <button
-          ref={leaderboardTriggerRef}
-          type="button"
-          data-mountain-control
-          onClick={toggleLeaderboard}
-          className={`group/ratings inline-flex min-h-11 items-center rounded-sm text-[0.95rem] text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2`}
-          aria-label={
-            selection.kind === 'leaderboard'
-              ? 'Close personal mountain ratings'
-              : 'Open personal mountain ratings'
-          }
-          aria-expanded={selection.kind === 'leaderboard'}
-        >
-          <span
-            className={`underline decoration-1 underline-offset-[5px] transition-colors duration-200 group-hover/ratings:decoration-gray-900 ${
-              selection.kind === 'leaderboard'
-                ? 'decoration-gray-900'
-                : 'decoration-gray-300'
-            }`}
-          >
-            Ratings
-          </span>
-          <ArrowUpRight
-            aria-hidden="true"
-            strokeWidth={1.5}
-            className={`ml-1 h-3.5 w-3.5 transition-transform duration-200 motion-reduce:transition-none ${
-              selection.kind === 'leaderboard'
-                ? 'translate-x-0.5 -translate-y-0.5'
-                : 'group-hover/ratings:translate-x-0.5 group-hover/ratings:-translate-y-0.5'
-            }`}
-          />
-        </button>
-
-        <AnimatePresence>
-          {selection.kind === 'leaderboard' && (
-            <motion.div
-              role="dialog"
+        <div data-mountain-selection>
+          <p className="mountain-story-copy mt-5 max-w-[34rem] text-[0.95rem] leading-6 text-gray-600 md:mt-0 md:text-base md:leading-7">
+            Born in Yunnan, one of the most mountainous regions in the world, I
+            have always found a deep sense of serenity and belonging in the
+            mountains. This is a map of the peaks I have visited and my dream of
+            exploring every beautiful mountain I can reach.{' '}
+            <button
+              ref={leaderboardTriggerRef}
+              type="button"
+              data-mountain-control
+              onClick={toggleLeaderboard}
+              className="group/ratings pointer-events-auto -my-3 rounded-sm py-3 text-left text-gray-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2"
               aria-label={
-                selection.expanded
-                  ? 'All personal mountain ratings'
-                  : 'Personal top 10 mountains'
+                selection.kind === 'leaderboard'
+                  ? 'Close personal mountain ratings'
+                  : undefined
               }
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={
-                prefersReducedMotion
-                  ? { opacity: 0, scale: 1, transition: { duration: 0 } }
-                  : {
-                      opacity: 0,
-                      scale: 0.99,
-                      transition: {
-                        duration: 0.15,
-                        ease: [0.22, 1, 0.36, 1],
-                      },
-                    }
-              }
-              transition={
-                prefersReducedMotion
-                  ? { duration: 0 }
-                  : {
-                      duration: 0.25,
-                      ease: [0.22, 1, 0.36, 1],
-                      opacity: { duration: 0.25 },
-                    }
-              }
-              className="mountain-leaderboard-popover absolute right-0 top-[calc(100%+0.5rem)] md:left-0 md:right-auto flex max-h-[calc(100dvh-var(--site-header-height)-10rem)] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-[2px] bg-white shadow-paper"
+              aria-expanded={selection.kind === 'leaderboard'}
             >
-              <div className="flex items-start justify-between gap-4 px-6 pb-3 pt-5">
-                <div>
-                  <h2 className="text-2xl font-normal leading-tight text-gray-950">
-                    Ratings
-                  </h2>
-                  <p className="mt-1 font-light italic text-gray-600">
-                    {selection.expanded
-                      ? `${rankedEntries.length} mountains, ranked`
-                      : 'My top ten'}
+              <span className="underline decoration-gray-900 decoration-1 underline-offset-[5px] transition-colors duration-200 group-hover/ratings:decoration-gray-500">
+                See how I ranked each one
+              </span>
+              <ArrowUpRight
+                aria-hidden="true"
+                strokeWidth={1.5}
+                className={`ml-0.5 inline-block h-4 w-4 align-[-0.15em] transition-transform duration-200 motion-reduce:transition-none ${
+                  selection.kind === 'leaderboard'
+                    ? 'translate-x-0.5 -translate-y-0.5'
+                    : 'group-hover/ratings:translate-x-0.5 group-hover/ratings:-translate-y-0.5'
+                }`}
+              />
+            </button>
+          </p>
+          <AnimatePresence>
+            {selection.kind === 'leaderboard' && (
+              <motion.div
+                role="dialog"
+                aria-label={
+                  selection.expanded
+                    ? 'All personal mountain ratings'
+                    : 'Personal top 10 mountains'
+                }
+                initial={{ opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={
+                  prefersReducedMotion
+                    ? { opacity: 0, scale: 1, transition: { duration: 0 } }
+                    : {
+                        opacity: 0,
+                        scale: 0.99,
+                        transition: {
+                          duration: 0.15,
+                          ease: [0.22, 1, 0.36, 1],
+                        },
+                      }
+                }
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : {
+                        duration: 0.25,
+                        ease: [0.22, 1, 0.36, 1],
+                        opacity: { duration: 0.25 },
+                      }
+                }
+                className="mountain-leaderboard-popover pointer-events-auto absolute left-0 top-[calc(100%+0.5rem)] flex max-h-[calc(100dvh-var(--site-header-height)-18rem)] w-[min(23rem,calc(100vw-2rem))] md:top-[3.25rem] md:max-h-[calc(100dvh-var(--site-header-height)-9rem)] flex-col overflow-hidden rounded-[2px] bg-white shadow-paper"
+              >
+                <div className="flex items-start justify-between gap-4 px-6 pb-3 pt-5">
+                  <div>
+                    <h2 className="text-2xl font-normal leading-tight text-gray-950">
+                      Ratings
+                    </h2>
+                    <p className="mt-1 font-light italic text-gray-600">
+                      {selection.expanded
+                        ? `${rankedEntries.length} mountains, ranked`
+                        : 'My top ten'}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => dismissTransientSelection(true)}
+                    className="-mr-3 -mt-1 grid h-11 w-11 place-items-center rounded-sm text-gray-500 transition-colors hover:text-gray-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 [&>svg]:h-4 [&>svg]:w-4"
+                    aria-label="Close mountain ratings"
+                  >
+                    <X className="h-5 w-5" />
+                  </button>
+                </div>
+
+                <div
+                  ref={(node) => {
+                    if (node) node.scrollTop = leaderboardScrollTopRef.current;
+                  }}
+                  onScroll={(event) => {
+                    leaderboardScrollTopRef.current =
+                      event.currentTarget.scrollTop;
+                  }}
+                  className="min-h-0 overflow-y-auto overscroll-contain"
+                >
+                  <ol className="px-6">
+                    {leaderboardEntries.map(({ entry, rank }, index) => {
+                      // The first three places are set slightly larger; a darker
+                      // rule closes the group. No color or medals.
+                      const isPodium = index < 3;
+                      return (
+                        <li key={entry.id}>
+                          <button
+                            type="button"
+                            ref={(node) =>
+                              registerMarker(`leaderboard-${entry.id}`, node)
+                            }
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              openEntry(
+                                entry,
+                                event.currentTarget,
+                                `leaderboard-${entry.id}`,
+                              );
+                            }}
+                            className={`group flex min-h-11 w-full items-baseline gap-3.5 border-t text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gray-400 ${
+                              isPodium ? 'py-3.5' : 'py-2.5'
+                            } ${
+                              index === 0
+                                ? 'border-black/[0.14]'
+                                : index === 3
+                                  ? 'border-black/[0.22]'
+                                  : 'border-black/[0.08]'
+                            }`}
+                            aria-label={`Open ${entry.name}, ranked number ${rank} with a rating of ${entry.rating?.toFixed(1)} out of 10`}
+                          >
+                            <span
+                              className={`w-5 shrink-0 text-[0.85rem] tabular-nums ${
+                                isPodium ? 'text-gray-950' : 'text-gray-500'
+                              }`}
+                            >
+                              {rank}
+                            </span>
+                            <span
+                              className={`min-w-0 flex-1 truncate underline decoration-transparent decoration-1 underline-offset-4 transition-colors group-hover:decoration-black/30 ${
+                                isPodium
+                                  ? 'text-[1.15rem] text-gray-950'
+                                  : 'text-gray-900'
+                              }`}
+                            >
+                              {entry.name}
+                            </span>
+                            <span
+                              className={`shrink-0 tabular-nums ${
+                                isPodium
+                                  ? 'text-[1.05rem] text-gray-950'
+                                  : 'text-gray-600'
+                              }`}
+                            >
+                              {entry.rating?.toFixed(1)}
+                            </span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ol>
+
+                  {!selection.expanded && rankedEntries.length > 10 && (
+                    <div className="px-6">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          triggerHaptic();
+                          setSelection({ kind: 'leaderboard', expanded: true });
+                        }}
+                        className="flex min-h-11 w-full items-center border-t border-black/[0.08] text-left text-[0.9rem] text-gray-600 underline decoration-transparent decoration-1 underline-offset-4 transition-colors hover:text-gray-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gray-400"
+                        aria-label={`See all ${rankedEntries.length} rated mountains`}
+                      >
+                        <span className="underline decoration-gray-300 underline-offset-4">
+                          See all {rankedEntries.length}
+                        </span>
+                      </button>
+                    </div>
+                  )}
+
+                  <p className="mt-2 border-t border-black/[0.08] px-6 pb-5 pt-4 text-[0.8rem] font-light italic leading-relaxed text-gray-500">
+                    Ranked for raw beauty and jaw-dropping impact—especially
+                    jagged granite, sharp peaks, and high contrast. Personal
+                    opinion only; accessibility and hiking infrastructure are
+                    not considered.
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => dismissTransientSelection(true)}
-                  className="-mr-2 -mt-1 grid h-11 w-11 place-items-center rounded-full text-gray-500 transition-colors hover:bg-black/[0.04] hover:text-gray-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
-                  aria-label="Close mountain ratings"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-
-              <div
-                ref={(node) => {
-                  if (node) node.scrollTop = leaderboardScrollTopRef.current;
-                }}
-                onScroll={(event) => {
-                  leaderboardScrollTopRef.current =
-                    event.currentTarget.scrollTop;
-                }}
-                className="min-h-0 overflow-y-auto overscroll-contain"
-              >
-                <ol className="px-6">
-                  {leaderboardEntries.map(({ entry, rank }, index) => {
-                    // The first three places are set slightly larger; a darker
-                    // rule closes the group. No color or medals.
-                    const isPodium = index < 3;
-                    return (
-                      <li key={entry.id}>
-                        <button
-                          type="button"
-                          ref={(node) =>
-                            registerMarker(`leaderboard-${entry.id}`, node)
-                          }
-                          onClick={(event) => {
-                            event.stopPropagation();
-                            openEntry(
-                              entry,
-                              event.currentTarget,
-                              `leaderboard-${entry.id}`,
-                            );
-                          }}
-                          className={`group flex min-h-11 w-full items-baseline gap-3.5 border-t text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gray-400 ${
-                            isPodium ? 'py-3.5' : 'py-2.5'
-                          } ${
-                            index === 0
-                              ? 'border-black/[0.14]'
-                              : index === 3
-                                ? 'border-black/[0.22]'
-                                : 'border-black/[0.08]'
-                          }`}
-                          aria-label={`Open ${entry.name}, ranked number ${rank} with a rating of ${entry.rating?.toFixed(1)} out of 10`}
-                        >
-                          <span
-                            className={`w-5 shrink-0 text-[0.85rem] tabular-nums ${
-                              isPodium ? 'text-gray-950' : 'text-gray-500'
-                            }`}
-                          >
-                            {rank}
-                          </span>
-                          <span
-                            className={`min-w-0 flex-1 truncate underline decoration-transparent decoration-1 underline-offset-4 transition-colors group-hover:decoration-black/30 ${
-                              isPodium
-                                ? 'text-[1.15rem] text-gray-950'
-                                : 'text-gray-900'
-                            }`}
-                          >
-                            {entry.name}
-                          </span>
-                          <span
-                            className={`shrink-0 tabular-nums ${
-                              isPodium
-                                ? 'text-[1.05rem] text-gray-950'
-                                : 'text-gray-600'
-                            }`}
-                          >
-                            {entry.rating?.toFixed(1)}
-                          </span>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ol>
-
-                {!selection.expanded && rankedEntries.length > 10 && (
-                  <div className="px-6">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        triggerHaptic();
-                        setSelection({ kind: 'leaderboard', expanded: true });
-                      }}
-                      className="flex min-h-11 w-full items-center border-t border-black/[0.08] text-left text-[0.9rem] text-gray-600 underline decoration-transparent decoration-1 underline-offset-4 transition-colors hover:text-gray-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gray-400"
-                      aria-label={`See all ${rankedEntries.length} rated mountains`}
-                    >
-                      <span className="underline decoration-gray-300 underline-offset-4">
-                        See all {rankedEntries.length}
-                      </span>
-                    </button>
-                  </div>
-                )}
-
-                <p className="mt-2 border-t border-black/[0.08] px-6 pb-5 pt-4 text-[0.8rem] font-light italic leading-relaxed text-gray-500">
-                  Ranked for raw beauty and jaw-dropping impact—especially
-                  jagged granite, sharp peaks, and high contrast. Personal
-                  opinion only; accessibility and hiking infrastructure are not
-                  considered.
-                </p>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
 
       <div className="absolute inset-x-0 bottom-0 top-[14.5rem] grid place-items-center px-2 pb-2 sm:top-[11rem] sm:px-6 sm:pb-4 md:inset-y-0 md:left-[min(24vw,352px)] md:top-0 md:pt-0">
@@ -1446,8 +1435,8 @@ export default function MountainsGlobe({
             }`}
             closeButtonClassName={
               selectedEntry.image
-                ? '!right-3 !top-3 !h-11 !w-11 rounded-full bg-white/90 text-gray-700 opacity-100 hover:bg-white hover:text-gray-950'
-                : '!right-3 !top-3 !h-11 !w-11 rounded-full text-gray-500 opacity-100 hover:bg-black/[0.04] hover:text-gray-950'
+                ? '!right-2 !top-2 !h-11 !w-11 rounded-sm text-white opacity-90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)] hover:opacity-100 [&>svg]:h-4 [&>svg]:w-4'
+                : '!right-2 !top-2 !h-11 !w-11 rounded-sm text-gray-500 opacity-100 hover:text-gray-950 [&>svg]:h-4 [&>svg]:w-4'
             }
             onEscapeKeyDown={(event) => {
               event.preventDefault();
