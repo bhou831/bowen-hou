@@ -15,7 +15,7 @@ import type { Collection } from '@/lib/photo-utils';
  * height is a CSS expression of the column width (container query units), so
  * the layout is final on first paint and never shifts as images load.
  *
- * Column counts per breakpoint must match `.photo-wall` in globals.css.
+ * Column counts per breakpoint must match `.photo-wall` in globals.css (below 640px the wall is one plain column, so no placement is used).
  */
 const COLUMN_COUNTS = [2, 3, 4] as const;
 type ColumnCount = (typeof COLUMN_COUNTS)[number];

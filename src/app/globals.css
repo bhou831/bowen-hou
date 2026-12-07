@@ -128,6 +128,24 @@
   transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Phones: a single column in plain DOM order, no masonry maths needed. */
+@media (max-width: 639px) {
+  .photo-wall {
+    --wall-caption-lines: 1;
+    display: block;
+    height: auto;
+  }
+
+  .photo-wall-item {
+    width: 100%;
+    margin-bottom: var(--wall-gap-y);
+  }
+
+  .photo-wall-break {
+    display: none !important;
+  }
+}
+
 /* The caption of the hovered or focused cover gets an underline that draws in
    from the left; the other covers stay untouched. */
 .photo-wall-title {
@@ -390,7 +408,13 @@
 }
 
 .mountain-leaderboard-popover {
-  transform-origin: top left;
+  transform-origin: top right;
+}
+
+@media (min-width: 768px) {
+  .mountain-leaderboard-popover {
+    transform-origin: top left;
+  }
 }
 
 .mountain-modal[data-state='open'] {

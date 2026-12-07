@@ -872,7 +872,7 @@ export default function MountainsGlobe({
       </p>
 
       <div className="mountain-story-column pointer-events-none absolute left-4 right-4 top-4 z-30 md:bottom-8 md:left-8 md:right-auto md:top-8 md:flex md:w-[clamp(11.5rem,22vw,320px)] md:flex-col md:justify-between">
-        <div className="w-full max-w-60 md:max-w-none">
+        <div className="w-[calc(100%-6.5rem)] max-w-60 md:w-full md:max-w-none">
           <div className="flex items-baseline justify-between gap-3 text-[0.9rem] text-gray-600">
             <span className="whitespace-nowrap">Mountains visited</span>
             <span className="shrink-0 tabular-nums text-gray-900">
@@ -893,7 +893,7 @@ export default function MountainsGlobe({
             />
           </div>
         </div>
-        <p className="mountain-story-copy mt-14 max-w-[34rem] text-base leading-relaxed text-gray-600 md:mt-0 md:leading-7">
+        <p className="mountain-story-copy mt-5 max-w-[34rem] text-[0.95rem] leading-6 text-gray-600 md:mt-0 md:text-base md:leading-7">
           Born in Yunnan, one of the most mountainous regions in the world, I
           have always found a deep sense of serenity and belonging in the
           mountains. This is a map of the peaks I have visited and my dream of
@@ -903,7 +903,7 @@ export default function MountainsGlobe({
 
       <div
         data-mountain-selection
-        className="mountain-leaderboard-control absolute left-4 top-[3rem] z-50 md:left-8 md:top-[3.8rem]"
+        className="mountain-leaderboard-control absolute right-4 top-[0.3rem] z-50 md:left-8 md:right-auto md:top-[3.8rem]"
       >
         <button
           ref={leaderboardTriggerRef}
@@ -970,7 +970,7 @@ export default function MountainsGlobe({
                       opacity: { duration: 0.25 },
                     }
               }
-              className="mountain-leaderboard-popover absolute left-0 top-[calc(100%+0.5rem)] flex max-h-[calc(100dvh-var(--site-header-height)-10rem)] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-[2px] bg-white shadow-paper"
+              className="mountain-leaderboard-popover absolute right-0 top-[calc(100%+0.5rem)] md:left-0 md:right-auto flex max-h-[calc(100dvh-var(--site-header-height)-10rem)] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-[2px] bg-white shadow-paper"
             >
               <div className="flex items-start justify-between gap-4 px-6 pb-3 pt-5">
                 <div>
@@ -1095,10 +1095,10 @@ export default function MountainsGlobe({
         </AnimatePresence>
       </div>
 
-      <div className="absolute inset-x-0 bottom-0 top-40 grid place-items-center px-2 pb-2 sm:top-32 sm:px-6 sm:pb-4 md:inset-y-0 md:left-[min(24vw,352px)] md:top-0 md:pt-0">
+      <div className="absolute inset-x-0 bottom-0 top-[14.5rem] grid place-items-center px-2 pb-2 sm:top-[11rem] sm:px-6 sm:pb-4 md:inset-y-0 md:left-[min(24vw,352px)] md:top-0 md:pt-0">
         <div
           ref={stageRef}
-          className={`mountain-stage relative aspect-square h-[min(94vw,calc(100dvh-15rem))] max-h-full w-[min(94vw,calc(100dvh-15rem))] max-w-full touch-none select-none sm:h-[min(86vw,calc(100dvh-12rem))] sm:w-[min(86vw,calc(100dvh-12rem))] md:h-[min(72vw,calc(100dvh-5rem))] md:w-[min(72vw,calc(100dvh-5rem))] ${
+          className={`mountain-stage relative aspect-square h-[min(94vw,calc(100dvh-var(--site-header-height)-15rem))] max-h-full w-[min(94vw,calc(100dvh-var(--site-header-height)-15rem))] max-w-full touch-none select-none sm:h-[min(86vw,calc(100dvh-var(--site-header-height)-11.5rem))] sm:w-[min(86vw,calc(100dvh-var(--site-header-height)-11.5rem))] md:h-[min(72vw,calc(100dvh-5rem))] md:w-[min(72vw,calc(100dvh-5rem))] ${
             isDragging ? 'cursor-grabbing' : 'cursor-grab'
           }`}
           onPointerDown={handlePointerDown}
